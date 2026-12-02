@@ -520,7 +520,8 @@
               {
                 "group": "插件安装",
                 "pages": [
-                  "zh/use/installer-pack/index"
+                  "zh/use/installer-pack/index",
+                  "zh/use/installer-pack/source-selector"
                 ]
               },
               {

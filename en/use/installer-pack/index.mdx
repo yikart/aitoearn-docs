@@ -1,15 +1,7 @@
 ---
 title: Install the plugin
-description: "Connect AiToEarn to Codex, Claude Code, Trae, Kimi, Qwen, or Doubao: install with a prompt, then authorize the MCP connection via OAuth."
+description: "Install the China or International edition of AiToEarn and complete OAuth authorization. WorkBuddy users can open the built-in expert."
 ---
-
-## WorkBuddy: No Install Needed
-
-WorkBuddy users can skip the plugin installation entirely. The official expert **"AI Content Growth Assistant"** is built in — just search for it in the **Experts** tab and start chatting.
-
-This expert comes with all AiToEarn capabilities pre-installed: one-click video generation, multi-platform publishing, image and text creation, cloud editing, and more. Ready to use out of the box.
-
-![The "AI Content Growth Assistant" in the expert list](/assets/use/installer-pack/workbuddy-expert-search.png)
 
 ## Install the Plugin
 
@@ -19,7 +11,7 @@ The plugin is not another model. It adds AiToEarn's image, video, audio, cloud e
 
 ### Prerequisites
 
-- **AI client**: Codex, Claude Code, Trae / TraeWork, DeepSeek Harness, Kimi Work, Qwen Office, Qwen Desktop, or Doubao. Open it once before installing.
+- **AI client**: Codex, Trae / TraeWork, DeepSeek Harness, Kimi Work, Qwen Office, Qwen Desktop, or Doubao. Open it once before installing.
 - **AiToEarn account**: An account on [aitoearn.cn](https://aitoearn.cn) or [aitoearn.ai](https://aitoearn.ai) is all you need. The plugin now uses OAuth — **no API Key anymore**. You authorize in the browser after installing.
 
 <Warning>
@@ -27,46 +19,206 @@ Authorizations for the China and International versions are not interchangeable.
 </Warning>
 
 <Warning>
-**Upgrading from the old (API Key) plugin**: remove the old plugin and its MCP/connector entries (including any API Key) first, then reinstall and complete OAuth authorization again.
+Keep the previous package available for rollback. Reuse an authorized AiToEarn connection for the same edition and URL. Follow the package instructions to migrate old API Key connections to OAuth.
 </Warning>
 
-### Install with a prompt
+### Choose your client
 
-Each client maps to one package directory. Replace `<package-dir>` in the prompt below with the directory for your client (see the table), state whether to install the **China version** or the **International version**, then paste it into your client's chat:
+**DeepSeek Harness**: Search for `aitoearn` in [dsh-market](https://dshmarket.com/p/yikart/AiToEarn--skills-dsh-plugin-aitoearn/) and select Install.
 
-```text
-Install the AiToEarn plugin package at https://github.com/yikart/AiToEarn/tree/main/skills/<package-dir> (China version). Download only that directory (e.g. git sparse checkout, or extract just this subdirectory from the repository archive) — do NOT clone the whole repository. Then follow the package's README.md and 安装提示词.md to finish installation, guide me through OAuth authorization, and verify with "List my available publishing channels".
-```
+For clients with install prompts, copy the prompt for your chosen edition and paste it into the client’s chat. Install one edition per client.
 
-| Client | Package directory |
-| --- | --- |
-| Codex | `codex-plugin-aitoearn` |
-| Claude Code | `claude-plugin-aitoearn` |
-| Trae / TraeWork | `trae-skill-aitoearn` |
-| DeepSeek Harness | `dsh-plugin-aitoearn` |
-| Kimi Work | `kimi-plugin-aitoearn` |
-| Qwen Office | `qwenwork-plugin-aitoearn` |
-| Qwen Desktop | `qwen-skill-aitoearn` |
-| Doubao | `doubao-skill-aitoearn` |
+<Tabs className="flex-nowrap gap-x-2">
+<Tab title="Codex">
+<Columns cols={2}>
+<Column>
 
-- For the International version, replace "China version" with "International version" in the prompt; everything else stays the same. Each package README also ships a ready-to-copy bilingual prompt at the top.
-- Codex, Claude Code, Trae, DeepSeek Harness, and Kimi get the MCP configuration written automatically — no key to fill in.
-- Doubao, Qwen, and Qwen Office still need a connector set up in the client (name, transport, and URL only).
-- After installing, **go to the client's MCP/connector settings and start authentication for the AiToEarn connection yourself**, then finish OAuth in the browser. Don't wait for the client to pop up an authorization window.
-- **Codex on the China version**: switch the connection type from "Auto" to "Dynamic client registration (DCR)" before authenticating (desktop app: Settings → Plugins → MCP; CLI: `codex mcp login aitoearn-cn --oauth-client-registration dcr`). The default CIMD flow shows an "Application configuration error" page.
+**Copy and send**
 
-### Per-client authentication and verification
+<Prompt description="China" actions={["copy"]}>
+{"Install the AiToEarn plugin for Codex (China edition, aitoearn.cn).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client codex --edition cn.\nThe script downloads from AtomGit first and automatically falls back to GitHub.\nFor Codex, register the local marketplace returned as marketplace_root.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
 
-| Client | Written automatically | What you still need to do |
-| --- | --- | --- |
-| Codex | Plugin, skill, MCP | Settings → Plugins → MCP, set the connection type to "Dynamic client registration (DCR)", click Authenticate and finish in the browser; then reopen and verify in a new session |
-| Claude Code | Plugin, skill, MCP | After restarting, run `/mcp`, start authentication for the AiToEarn server, and finish in the browser |
-| Trae / TraeWork | Skill, MCP | Reopen, then click connect/authenticate on the AiToEarn connection in MCP settings and finish in the browser |
-| DeepSeek Harness | Plugin, profile config | Run `aitoearn login` to complete OAuth (browser or device code), then reopen the client and verify |
-| Kimi Work | Skill, plugin marketplace, MCP | Fully quit and reopen, then start authentication for the AiToEarn connection on the MCP connections page; on Windows, click install in the plugin marketplace if prompted |
-| Qwen Office | Plugin + connector JSON | Reopen, go to Extensions → Connectors → Add → Import JSON, then click connect/authorize on the connector and finish in the browser |
-| Qwen Desktop | Skill into local skill library | Reopen, add the HTTP MCP under Connect, then start authorization for that connection |
-| Doubao | Skill pack to Downloads | Import the skill in Doubao, create a custom connector (name, transport, URL only), then click connect/authorize and finish in the browser |
+<Prompt description="International" actions={["copy"]}>
+{"Install the AiToEarn plugin for Codex (International edition, aitoearn.ai).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client codex --edition ai.\nThe script downloads from GitHub first and automatically falls back to AtomGit.\nFor Codex, register the local marketplace returned as marketplace_root.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+</Column>
+<Column>
+
+**Connect and authorize**
+
+Open Settings → Plugins → MCP and authenticate the AiToEarn connection. For **China**, switch to Dynamic Client Registration (DCR) before clicking Authenticate. For **International**, use the default connection type.
+
+The China CLI equivalent is `codex mcp login aitoearn-cn --oauth-client-registration dcr --scopes offline_access,api,mcp`. If adding MCP manually, select Streamable HTTP and enter only the name and URL.
+
+After authorizing, [verify the installation](#verify).
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Trae / TraeWork">
+<Columns cols={2}>
+<Column>
+
+**Copy and send**
+
+<Prompt description="China" actions={["copy"]}>
+{"Install the AiToEarn skill for Trae (China edition, aitoearn.cn).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client trae --edition cn.\nThe script downloads from AtomGit first and automatically falls back to GitHub.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+<Prompt description="International" actions={["copy"]}>
+{"Install the AiToEarn skill for Trae (International edition, aitoearn.ai).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client trae --edition ai.\nThe script downloads from GitHub first and automatically falls back to AtomGit.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+</Column>
+<Column>
+
+**Connect and authorize**
+
+Reopen the client, find AiToEarn in MCP settings, and click Connect or Authenticate to finish OAuth in the browser.
+
+After authorizing, [verify the installation](#verify).
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Doubao">
+<Columns cols={2}>
+<Column>
+
+**Copy and send**
+
+<Prompt description="China" actions={["copy"]}>
+{"Install the AiToEarn skill for Doubao (China edition, aitoearn.cn).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client doubao --edition cn.\nThe script downloads from AtomGit first and automatically falls back to GitHub.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+<Prompt description="International" actions={["copy"]}>
+{"Install the AiToEarn skill for Doubao (International edition, aitoearn.ai).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client doubao --edition ai.\nThe script downloads from GitHub first and automatically falls back to AtomGit.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+</Column>
+<Column>
+
+**Connect and authorize**
+
+Import the skill, then create a custom connector with the name, transport, and URL. Click Connect or Authorize to finish OAuth in the browser.
+
+After authorizing, [verify the installation](#verify).
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Qwen Desktop">
+<Columns cols={2}>
+<Column>
+
+**Copy and send**
+
+<Prompt description="China" actions={["copy"]}>
+{"Install the AiToEarn skill for Qwen (China edition, aitoearn.cn).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client qwen --edition cn.\nThe script downloads from AtomGit first and automatically falls back to GitHub.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+<Prompt description="International" actions={["copy"]}>
+{"Install the AiToEarn skill for Qwen (International edition, aitoearn.ai).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client qwen --edition ai.\nThe script downloads from GitHub first and automatically falls back to AtomGit.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+</Column>
+<Column>
+
+**Connect and authorize**
+
+Reopen the client and add an HTTP MCP connection under Connect. Enter the name, transport, and URL, then start OAuth for that connection.
+
+After authorizing, [verify the installation](#verify).
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Qwen Office">
+<Columns cols={2}>
+<Column>
+
+**Copy and send**
+
+<Prompt description="China" actions={["copy"]}>
+{"Install the AiToEarn plugin for Qwen Work (China edition, aitoearn.cn).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client qwenwork --edition cn.\nThe script downloads from AtomGit first and automatically falls back to GitHub.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+<Prompt description="International" actions={["copy"]}>
+{"Install the AiToEarn plugin for Qwen Work (International edition, aitoearn.ai).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client qwenwork --edition ai.\nThe script downloads from GitHub first and automatically falls back to AtomGit.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+</Column>
+<Column>
+
+**Connect and authorize**
+
+Reopen the client, then go to Extensions → Connectors → Add → Import JSON. Import the package configuration and click Connect or Authorize to finish OAuth in the browser.
+
+After authorizing, [verify the installation](#verify).
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Kimi Work">
+<Columns cols={2}>
+<Column>
+
+**Copy and send**
+
+<Prompt description="China" actions={["copy"]}>
+{"Install the AiToEarn plugin for Kimi Work (China edition, aitoearn.cn).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client kimi --edition cn.\nThe script downloads from AtomGit first and automatically falls back to GitHub.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+<Prompt description="International" actions={["copy"]}>
+{"Install the AiToEarn plugin for Kimi Work (International edition, aitoearn.ai).\nOpen the official installer script page https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\nSave its only Python code block unchanged as a .py file.\nRun it with local Python 3 and arguments --client kimi --edition ai.\nThe script downloads from GitHub first and automatically falls back to AtomGit.\nInstall from the local package returned by the script. Follow its README and instructions for OAuth.\nVerify by listing my available publishing channels."}
+</Prompt>
+
+</Column>
+<Column>
+
+**Connect and authorize**
+
+Fully quit and reopen the client, then start OAuth for AiToEarn on the MCP connections page. On Windows, click Install in the plugin marketplace if prompted.
+
+After authorizing, [verify the installation](#verify).
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="WorkBuddy">
+<Columns cols={2}>
+<Column>
+
+**Open the built-in expert**
+
+In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open “<strong>自媒体运营增长变现专家</strong>” to start chatting. No installation required.
+
+</Column>
+<Column>
+
+**Experts page**
+
+<img src="/assets/use/installer-pack/workbuddy-expert-search.png" alt="WorkBuddy official expert “自媒体运营增长变现专家”" width={460} />
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="DeepSeek Harness">
+
+1. Open [dsh-market](https://dshmarket.com/p/yikart/AiToEarn--skills-dsh-plugin-aitoearn/), search for `aitoearn`, and select Install. If the market is missing from the client, install and enable `dshmarket` under Plugins → Add plugin.
+2. Choose the China or International edition, follow the plugin's OAuth prompts, and [verify the installation](#verify).
+
+</Tab>
+</Tabs>
 
 ## Switch between China and International versions
 
@@ -94,7 +246,7 @@ If it returns the channel directory, the plugin is connected.
 
 **`-32001` unauthorized**: OAuth authorization is incomplete or expired. Start authentication again for the AiToEarn connection in the MCP/connector settings, and make sure you authorize on the version you're actually using — the China and International versions are not interchangeable.
 
-**Codex shows "Application configuration error" on the authorization page**: the connection type is still "Auto/CIMD". Switch it to "Dynamic client registration (DCR)" and authenticate again.
+**Codex shows "Application configuration error" on the China edition authorization page**: check that the OAuth client registration method is DCR. If DCR is already selected, keep the original error with sensitive values redacted to diagnose registration or authorization.
 
 **Platforms show up but accounts don't**: Re-authorize by scanning the QR code under My Channels in AiToEarn, then have the agent query accounts again.
 

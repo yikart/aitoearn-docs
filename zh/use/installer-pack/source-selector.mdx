@@ -1,0 +1,147 @@
+---
+title: AiToEarn 插件下载脚本
+description: 根据客户端和版本自动选择 Git 下载源并准备安装包。
+hidden: true
+---
+
+将下方 Python 代码块原样保存为 `aitoearn-plugin-install.py`。使用已安装的 Python 3 和 Git，并传入 `--client` 与 `--edition`。脚本输出 JSON，其中包含下载源、提交、插件包目录以及安装指令路径。Codex 还会返回本地插件市场目录。
+
+脚本按版本选择首选源：中国版先试 AtomGit，国际版先试 GitHub。任一源下载或校验失败时自动换源，所选 AiToEarn 服务版本保持一致。默认保留按提交区分的包，已有安装可以继续用于回滚。
+
+```python
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+REPOSITORIES = {
+    "github": "https://github.com/yikart/AiToEarn.git",
+    "atomgit": "https://atomgit.com/yikart/AitoEarn.git",
+}
+SOURCE_ORDER = {"cn": ("atomgit", "github"), "ai": ("github", "atomgit")}
+PACKAGES = {
+    "codex": ("codex-plugin-aitoearn", ".codex-plugin/plugin.json"),
+    "claude-code": ("claude-plugin-aitoearn", ".claude-plugin/plugin.json"),
+    "trae": ("trae-skill-aitoearn", "SKILL.md"),
+    "doubao": ("doubao-skill-aitoearn", "SKILL.md"),
+    "qwen": ("qwen-skill-aitoearn", "aitoearn/SKILL.md"),
+    "qwenwork": ("qwenwork-plugin-aitoearn", ".qwenwork-plugin/plugin.json"),
+    "kimi": ("kimi-plugin-aitoearn", "kimi.plugin.json"),
+    "deepseek-harness": ("dsh-plugin-aitoearn", "package.json"),
+}
+MARKETPLACE = Path(".agents/plugins/marketplace.json")
+INSTALL_INSTRUCTIONS = "安装提示词.md"
+
+
+class SourceUnavailable(Exception):
+    pass
+
+
+def git(git_path, *args):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
+    try:
+        result = subprocess.run(
+            [git_path, "-c", "credential.helper=", *map(str, args)],
+            env=env, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", check=True, timeout=45,
+        )
+    except subprocess.TimeoutExpired as error:
+        raise SourceUnavailable("Git operation timed out.") from error
+    except subprocess.CalledProcessError as error:
+        raise SourceUnavailable(f"Git exited with status {error.returncode}.") from error
+    return result.stdout.strip()
+
+
+def validate_bundle(root, package, manifest, codex):
+    required = [package / path for path in ("README.md", INSTALL_INSTRUCTIONS, manifest)]
+    if codex:
+        required.append(MARKETPLACE)
+    missing = [str(path) for path in required if not (root / path).is_file()]
+    if missing:
+        raise SourceUnavailable("Package files missing: " + ", ".join(missing))
+
+
+def fetch_package(git_path, output_dir, client, edition):
+    name, manifest = PACKAGES[client]
+    package = Path("skills") / name
+    codex = client == "codex"
+    directories = [package.as_posix()]
+    if codex:
+        directories.append(MARKETPLACE.parent.as_posix())
+
+    for source in SOURCE_ORDER[edition]:
+        print(f"Trying {source} for {client} ({edition})...", file=sys.stderr)
+        with tempfile.TemporaryDirectory(prefix=".fetch-", dir=output_dir) as staging:
+            staging = Path(staging)
+            checkout = staging / "checkout"
+            try:
+                git(
+                    git_path, "clone", "--depth", "1", "--filter=blob:none",
+                    "--sparse", "--branch", "main", REPOSITORIES[source], checkout,
+                )
+                git(git_path, "-C", checkout, "sparse-checkout", "set", *directories)
+                commit = git(git_path, "-C", checkout, "rev-parse", "--verify", "HEAD")
+                validate_bundle(checkout, package, manifest, codex)
+            except SourceUnavailable as error:
+                print(f"{source}: {error}", file=sys.stderr)
+                continue
+
+            destination = output_dir / f"{client}-{edition}-{commit}"
+            if not destination.exists():
+                bundle = staging / "bundle"
+                (bundle / package.parent).mkdir(parents=True)
+                shutil.copytree(checkout / package, bundle / package, symlinks=True)
+                if codex:
+                    (bundle / MARKETPLACE.parent).mkdir(parents=True)
+                    shutil.copyfile(checkout / MARKETPLACE, bundle / MARKETPLACE)
+                try:
+                    bundle.rename(destination)
+                except OSError:
+                    if not destination.is_dir():
+                        raise
+            try:
+                validate_bundle(destination, package, manifest, codex)
+            except SourceUnavailable as error:
+                raise OSError(f"Invalid existing installation source at {destination}: {error}") from error
+
+            result = {
+                "source": source,
+                "commit": commit,
+                "edition": edition,
+                "package_dir": str(destination / package),
+                "readme": str(destination / package / "README.md"),
+                "instructions": str(destination / package / INSTALL_INSTRUCTIONS),
+            }
+            if codex:
+                result["marketplace_root"] = str(destination)
+            return result
+
+    raise SourceUnavailable("Both official sources failed. No package was prepared.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Prepare an official AiToEarn plugin package.")
+    parser.add_argument("--client", required=True, choices=PACKAGES)
+    parser.add_argument("--edition", required=True, choices=SOURCE_ORDER)
+    parser.add_argument("--output-dir", type=Path, default=Path.home() / ".aitoearn" / "plugin-sources")
+    args = parser.parse_args()
+    git_path = shutil.which("git")
+    if not git_path:
+        parser.exit(1, "Git is required to prepare the package.\n")
+    try:
+        output_dir = args.output_dir.expanduser().resolve()
+        output_dir.mkdir(parents=True, exist_ok=True)
+        result = fetch_package(git_path, output_dir, args.client, args.edition)
+    except (OSError, SourceUnavailable) as error:
+        parser.exit(1, f"{error}\n")
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()
+```

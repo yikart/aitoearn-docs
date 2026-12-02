@@ -1,15 +1,7 @@
 ---
 title: 插件安装
-description: 把 AiToEarn 插件接入 Codex、Claude Code、Trae、Kimi、千问或豆包：提示词自动安装，再到 MCP 连接完成 OAuth 授权。
+description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth 授权。WorkBuddy 可直接使用内置专家。
 ---
-
-## WorkBuddy 免安装
-
-WorkBuddy 用户无需安装插件，直接使用内置官方专家「自媒体运营增长变现专家」。在「专家」页搜索名称即可开始对话。
-
-该专家已预装 AiToEarn 全部能力：一键生成视频、一键多平台发布、图文创作、云剪辑等，开箱即用。
-
-![专家列表中的「自媒体运营增长变现专家」](/assets/use/installer-pack/workbuddy-expert-search.png)
 
 ## 插件安装
 
@@ -19,7 +11,7 @@ WorkBuddy 用户无需安装插件，直接使用内置官方专家「自媒体�
 
 ### 前置条件
 
-- **AI 客户端**：Codex、Claude Code、Trae / TraeWork、DeepSeek Harness、Kimi Work、千问办公、千问桌面端或豆包，安装前先打开一次。
+- **AI 客户端**：Codex、Trae / TraeWork、DeepSeek Harness、Kimi Work、千问办公、千问桌面端或豆包，安装前先打开一次。
 - **AiToEarn 账号**：能登录 [aitoearn.cn](https://aitoearn.cn) 或 [aitoearn.ai](https://aitoearn.ai) 即可。插件已全面改用 OAuth 鉴权，**不再需要 API Key**；安装后按提示在浏览器完成授权。
 
 <Warning>
@@ -27,46 +19,206 @@ WorkBuddy 用户无需安装插件，直接使用内置官方专家「自媒体�
 </Warning>
 
 <Warning>
-**安装过旧版（API Key）插件的用户**：先删除旧插件和旧的 MCP/连接器配置（含旧 API Key），再重新安装，并重新完成 OAuth 授权。
+更新前保留可恢复的旧版。已有同版本、同地址且授权有效的 AiToEarn 连接可以复用。使用 API Key 的旧连接按包内说明迁移到 OAuth。
 </Warning>
 
-### 提示词安装
+### 选择客户端
 
-每个客户端对应一个包目录。把下面提示词中的 `<包目录>` 换成你的客户端对应的目录（见下表），并写明安装**中国版**还是**国际版**，然后发送到客户端对话框即可自动安装：
+**DeepSeek Harness**：在 [dsh-market](https://dshmarket.com/p/yikart/AiToEarn--skills-dsh-plugin-aitoearn/) 搜索 `aitoearn` 并安装。
 
-```text
-帮我安装 https://github.com/yikart/AiToEarn/tree/main/skills/<包目录> 的插件包（中国版）。只下载该目录（例如 git sparse checkout，或只解压仓库压缩包中的这个子目录），不要克隆整个仓库。下载后按包内 README.md 和 安装提示词.md 完成安装，引导我完成 OAuth 授权，最后用「列出可用的发布渠道」验证。
-```
+有安装提示词的客户端，请复制所选版本的提示词并粘贴到客户端对话框。每个客户端只安装一个版本。
 
-| 客户端 | 包目录 |
-| --- | --- |
-| Codex | `codex-plugin-aitoearn` |
-| Claude Code | `claude-plugin-aitoearn` |
-| Trae / TraeWork | `trae-skill-aitoearn` |
-| DeepSeek Harness | `dsh-plugin-aitoearn` |
-| Kimi Work | `kimi-plugin-aitoearn` |
-| 千问办公 | `qwenwork-plugin-aitoearn` |
-| 千问桌面端 | `qwen-skill-aitoearn` |
-| 豆包 | `doubao-skill-aitoearn` |
+<Tabs className="flex-nowrap gap-x-2">
+<Tab title="Codex">
+<Columns cols={2}>
+<Column>
 
-- 安装国际版时把提示词里的「中国版」改为「国际版」，其余不变；各包 README 顶部附有可直接复制的同款中英双语提示词。
-- Codex、Claude Code、Trae、DeepSeek Harness、Kimi 会自动写入 MCP 配置，无需填写任何 Key。
-- 豆包、千问、千问办公还需要在客户端里手动配置连接器（只填名称、传输方式和 URL）。
-- 安装完成后，**到客户端的 MCP/连接器管理页面对 AiToEarn 连接主动发起认证**，在浏览器完成 OAuth 登录；不要等待客户端自动弹出授权窗口。
-- **Codex 中国版特别注意**：把连接类型从「自动」改为「动态客户端注册 (DCR)」再认证（桌面版：设置 → 插件 → MCP；命令行：`codex mcp login aitoearn-cn --oauth-client-registration dcr`）。默认的 CIMD 方式会显示「应用配置错误」。
+**复制并发送**
 
-### 各客户端认证与验证
+<Prompt description="中国版" actions={["copy"]}>
+{"帮我安装 Codex 的 AiToEarn 插件（中国版 aitoearn.cn）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client codex --edition cn。\n脚本优先从 AtomGit 下载，失败时自动改用 GitHub。\nCodex 使用脚本返回的 marketplace_root 注册本地市场。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
 
-| 客户端 | 自动写入 | 你还需要做什么 |
-| --- | --- | --- |
-| Codex | 插件、技能、MCP | 设置 → 插件 → MCP，连接类型选「动态客户端注册 (DCR)」，点「进行身份验证」完成浏览器授权；重开后新建会话验证 |
-| Claude Code | 插件、技能、MCP | 重启后输入 `/mcp` 打开面板，对 AiToEarn server 主动发起认证，在浏览器完成授权 |
-| Trae / TraeWork | 技能、MCP | 重开后到 MCP 设置对 AiToEarn 连接点击连接/认证，在浏览器完成授权 |
-| DeepSeek Harness | 插件、profile 配置 | 运行 `aitoearn login` 完成 OAuth 授权（浏览器或设备码），重开客户端验证 |
-| Kimi Work | 技能、插件市场、MCP | 完全退出后重开，到 MCP 连接管理页对 AiToEarn 连接发起认证；Windows 下如提示需要，在插件市场点击安装 |
-| 千问办公 | 插件 + 连接器 JSON | 重开后进入「扩展 → 连接器 → 添加 → 导入 JSON」，再对连接器点击连接/授权完成浏览器登录 |
-| 千问桌面端 | 技能到本机技能库 | 重开后进入「连接」手动添加 HTTP MCP，然后对该连接发起授权 |
-| 豆包 | 技能包到下载目录 | 在豆包导入技能，新建自定义连接器（只填名称、传输方式、URL），再点击连接/授权完成浏览器登录 |
+<Prompt description="国际版" actions={["copy"]}>
+{"帮我安装 Codex 的 AiToEarn 插件（国际版 aitoearn.ai）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client codex --edition ai。\n脚本优先从 GitHub 下载，失败时自动改用 AtomGit。\nCodex 使用脚本返回的 marketplace_root 注册本地市场。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+</Column>
+<Column>
+
+**连接并授权**
+
+打开「设置 → 插件 → MCP」，对 AiToEarn 连接发起认证。**中国版**先选择「动态客户端注册 (DCR)」，再点「进行身份验证」。**国际版**使用默认连接类型。
+
+命令行可用 `codex mcp login aitoearn-cn --oauth-client-registration dcr --scopes offline_access,api,mcp` 登录中国版。手动添加 MCP 时选「流式 HTTP」并只填名称与 URL。
+
+授权后，[验证安装](#验证安装)。
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Trae / TraeWork">
+<Columns cols={2}>
+<Column>
+
+**复制并发送**
+
+<Prompt description="中国版" actions={["copy"]}>
+{"帮我安装 Trae 的 AiToEarn 技能（中国版 aitoearn.cn）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client trae --edition cn。\n脚本优先从 AtomGit 下载，失败时自动改用 GitHub。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+<Prompt description="国际版" actions={["copy"]}>
+{"帮我安装 Trae 的 AiToEarn 技能（国际版 aitoearn.ai）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client trae --edition ai。\n脚本优先从 GitHub 下载，失败时自动改用 AtomGit。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+</Column>
+<Column>
+
+**连接并授权**
+
+重开客户端，在 MCP 设置里找到 AiToEarn，点击连接或认证，在浏览器完成 OAuth。
+
+授权后，[验证安装](#验证安装)。
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="豆包">
+<Columns cols={2}>
+<Column>
+
+**复制并发送**
+
+<Prompt description="中国版" actions={["copy"]}>
+{"帮我安装 豆包 的 AiToEarn 技能（中国版 aitoearn.cn）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client doubao --edition cn。\n脚本优先从 AtomGit 下载，失败时自动改用 GitHub。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+<Prompt description="国际版" actions={["copy"]}>
+{"帮我安装 豆包 的 AiToEarn 技能（国际版 aitoearn.ai）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client doubao --edition ai。\n脚本优先从 GitHub 下载，失败时自动改用 AtomGit。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+</Column>
+<Column>
+
+**连接并授权**
+
+导入技能后，在豆包新建自定义连接器，只填名称、传输方式和 URL，再点击连接或授权，在浏览器完成 OAuth。
+
+授权后，[验证安装](#验证安装)。
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="千问桌面端">
+<Columns cols={2}>
+<Column>
+
+**复制并发送**
+
+<Prompt description="中国版" actions={["copy"]}>
+{"帮我安装 千问 的 AiToEarn 技能（中国版 aitoearn.cn）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client qwen --edition cn。\n脚本优先从 AtomGit 下载，失败时自动改用 GitHub。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+<Prompt description="国际版" actions={["copy"]}>
+{"帮我安装 千问 的 AiToEarn 技能（国际版 aitoearn.ai）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client qwen --edition ai。\n脚本优先从 GitHub 下载，失败时自动改用 AtomGit。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+</Column>
+<Column>
+
+**连接并授权**
+
+重开客户端，在「连接」里手动添加 HTTP MCP，只填名称、传输方式和 URL，再对该连接发起 OAuth 授权。
+
+授权后，[验证安装](#验证安装)。
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="千问办公">
+<Columns cols={2}>
+<Column>
+
+**复制并发送**
+
+<Prompt description="中国版" actions={["copy"]}>
+{"帮我安装 千问办公 的 AiToEarn 插件（中国版 aitoearn.cn）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client qwenwork --edition cn。\n脚本优先从 AtomGit 下载，失败时自动改用 GitHub。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+<Prompt description="国际版" actions={["copy"]}>
+{"帮我安装 千问办公 的 AiToEarn 插件（国际版 aitoearn.ai）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client qwenwork --edition ai。\n脚本优先从 GitHub 下载，失败时自动改用 AtomGit。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+</Column>
+<Column>
+
+**连接并授权**
+
+重开客户端，进入「扩展 → 连接器 → 添加 → 导入 JSON」，导入包内配置，再点击连接或授权，在浏览器完成 OAuth。
+
+授权后，[验证安装](#验证安装)。
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="Kimi Work">
+<Columns cols={2}>
+<Column>
+
+**复制并发送**
+
+<Prompt description="中国版" actions={["copy"]}>
+{"帮我安装 Kimi Work 的 AiToEarn 插件（中国版 aitoearn.cn）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client kimi --edition cn。\n脚本优先从 AtomGit 下载，失败时自动改用 GitHub。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+<Prompt description="国际版" actions={["copy"]}>
+{"帮我安装 Kimi Work 的 AiToEarn 插件（国际版 aitoearn.ai）。\n打开官方安装脚本页 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md\n将其中唯一的 Python 代码块原样保存为 .py 文件。\n用本机 Python 3 执行该脚本，参数为 --client kimi --edition ai。\n脚本优先从 GitHub 下载，失败时自动改用 AtomGit。\n按包内 README 和安装指令，直接用脚本返回的本地包完成安装与 OAuth。\n最后用「列出可用的发布渠道」验证。"}
+</Prompt>
+
+</Column>
+<Column>
+
+**连接并授权**
+
+完全退出后重开，到 MCP 连接管理页对 AiToEarn 发起 OAuth。Windows 下如提示需要，在插件市场点击安装。
+
+授权后，[验证安装](#验证安装)。
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="WorkBuddy">
+<Columns cols={2}>
+<Column>
+
+**打开内置专家**
+
+在 WorkBuddy 的「专家」页搜索 <code>aitoearn</code>，打开「<strong>自媒体运营增长变现专家</strong>」即可开始对话，无需安装。
+
+</Column>
+<Column>
+
+**专家页面**
+
+<img src="/assets/use/installer-pack/workbuddy-expert-search.png" alt="WorkBuddy 官方专家「自媒体运营增长变现专家」" width={460} />
+
+</Column>
+</Columns>
+</Tab>
+
+<Tab title="DeepSeek Harness">
+
+1. 打开 [dsh-market](https://dshmarket.com/p/yikart/AiToEarn--skills-dsh-plugin-aitoearn/)，搜索 `aitoearn` 并安装。如果客户端尚未显示插件市场，先在「插件 → 添加插件」安装并启用 `dshmarket`。
+2. 选择中国版或国际版，按插件提示完成 OAuth 授权，再[验证安装](#验证安装)。
+
+</Tab>
+</Tabs>
 
 ## 切换中国版 / 国际版
 
@@ -94,7 +246,7 @@ WorkBuddy 用户无需安装插件，直接使用内置官方专家「自媒体�
 
 **提示 `-32001` 未授权**：OAuth 授权未完成或已过期。到 MCP/连接器管理页对 AiToEarn 连接重新发起认证；确认授权的是当前使用的版本，中国版和国际版不通用。
 
-**Codex 授权页显示「应用配置错误」**：连接类型停在了「自动/CIMD」。改成「动态客户端注册 (DCR)」后重新认证即可。
+**中国版 Codex 授权页显示「应用配置错误」**：先确认 OAuth 客户端注册方式为 DCR。如果已使用 DCR，保留脱敏后的原始报错，以定位动态注册或授权失败的原因。
 
 **能看到平台但看不到账号**：去 AiToEarn 的「我的频道」扫码授权，再让 agent 查询账号。
 
