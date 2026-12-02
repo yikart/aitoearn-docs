@@ -60,7 +60,7 @@ def git(git_path, *args):
 def validate_bundle(root, package, manifest, codex):
     required = [package / path for path in ("README.md", INSTALL_INSTRUCTIONS, manifest)]
     if codex:
-        required.append(MARKETPLACE)
+        required.extend((MARKETPLACE, package / "mcp.json"))
     missing = [str(path) for path in required if not (root / path).is_file()]
     if missing:
         raise SourceUnavailable("Package files missing: " + ", ".join(missing))
