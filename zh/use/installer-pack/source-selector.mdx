@@ -4,7 +4,7 @@ description: 根据客户端和版本自动选择 Git 下载源并准备安装�
 hidden: true
 ---
 
-将下方 Python 代码块原样保存为 `aitoearn-plugin-install.py`。使用已安装的 Python 3 和 Git，并传入 `--client` 与 `--edition`。脚本输出 JSON，其中包含下载源、提交、插件包目录以及安装指令路径。Codex 还会返回本地插件市场目录。
+将下方 Python 代码块原样保存为 `aitoearn-plugin-install.py`。使用已安装的 Python 3 和 Git，并传入 `--client` 与 `--edition`。脚本输出 JSON，其中包含下载源、提交、插件包目录以及安装指令路径。如需下载通用技能，可传 `--client generic` 或自己的客户端名称；专用包列表之外的名称均使用通用包。导入返回的 `package_dir` 整个目录；`instructions` 指向入口 `SKILL.md`，普通聊天可上传或粘贴入口并按任务补充对应指南。Codex 会把提示词所选站点的 MCP 地址写入本地安装副本，并返回 `marketplace_root`、`mcp_name` 和 `mcp_url`。
 
 脚本按版本选择首选源：中国版先试 AtomGit，国际版先试 GitHub。任一源下载或校验失败时自动换源，所选 AiToEarn 服务版本保持一致。默认保留按提交区分的包，已有安装可以继续用于回滚。
 
@@ -12,6 +12,7 @@ hidden: true
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,12 +28,14 @@ SOURCE_ORDER = {"cn": ("atomgit", "github"), "ai": ("github", "atomgit")}
 PACKAGES = {
     "codex": ("codex-plugin-aitoearn", ".codex-plugin/plugin.json"),
     "claude-code": ("claude-plugin-aitoearn", ".claude-plugin/plugin.json"),
-    "trae": ("trae-skill-aitoearn", "SKILL.md"),
     "doubao": ("doubao-skill-aitoearn", "SKILL.md"),
-    "qwen": ("qwen-skill-aitoearn", "aitoearn/SKILL.md"),
-    "qwenwork": ("qwenwork-plugin-aitoearn", ".qwenwork-plugin/plugin.json"),
-    "kimi": ("kimi-plugin-aitoearn", "kimi.plugin.json"),
     "deepseek-harness": ("dsh-plugin-aitoearn", "package.json"),
+    "generic": ("aitoearn", "SKILL.md"),
+}
+CLIENT_ALIASES = {"claude": "claude-code", "deepseek": "deepseek-harness", "豆包": "doubao"}
+CODEX_MCP = {
+    "cn": ("aitoearn-cn", "https://aitoearn.cn/api/ai/agent/mcp"),
+    "ai": ("aitoearn", "https://aitoearn.ai/api/ai/agent/mcp"),
 }
 MARKETPLACE = Path(".agents/plugins/marketplace.json")
 INSTALL_INSTRUCTIONS = "安装提示词.md"
@@ -57,16 +60,63 @@ def git(git_path, *args):
     return result.stdout.strip()
 
 
+def validate_skill_references(skill_dir):
+    # Follow bundled Markdown links so a missing task-specific reference triggers source fallback.
+    pending = [skill_dir / "SKILL.md"]
+    checked = set()
+    while pending:
+        document = pending.pop()
+        if document in checked:
+            continue
+        checked.add(document)
+        for href in re.findall(r"\]\(([^()\s]+)\)", document.read_text(encoding="utf-8")):
+            path = href.partition("#")[0]
+            if not path or ":" in path:
+                continue
+            target = (document.parent / path).resolve()
+            if skill_dir.resolve() not in target.parents or not target.is_file():
+                raise SourceUnavailable(f"Invalid skill reference in {document.name}: {href}")
+            if target.suffix == ".md":
+                pending.append(target)
+
+
 def validate_bundle(root, package, manifest, codex):
-    required = [package / path for path in ("README.md", INSTALL_INSTRUCTIONS, manifest)]
+    required = [package / manifest]
+    if package.name == "aitoearn":
+        guides = ("connection.md", "media.md", "operations.md", "publishing.md", "tools.md")
+        required.extend(package / "references" / guide for guide in guides)
+    elif package.name != "doubao-skill-aitoearn":
+        required.extend((package / "README.md", package / INSTALL_INSTRUCTIONS))
     if codex:
         required.extend((MARKETPLACE, package / "mcp.json"))
     missing = [str(path) for path in required if not (root / path).is_file()]
     if missing:
         raise SourceUnavailable("Package files missing: " + ", ".join(missing))
 
+    if package.name == "aitoearn":
+        validate_skill_references(root / package)
+
+
+def codex_mcp_files(package_dir):
+    yield package_dir / "mcp.json"
+    legacy = package_dir / ".mcp.json"
+    if legacy.exists() or legacy.is_symlink():
+        yield legacy
+
+
+def codex_mcp_config(edition):
+    name, url = CODEX_MCP[edition]
+    return {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+        "mcpServers": {name: {"type": "streamable-http", "url": url}},
+    }
+
 
 def fetch_package(git_path, output_dir, client, edition):
+    client = client.strip().lower()
+    client = CLIENT_ALIASES.get(client, client)
+    if client not in PACKAGES:
+        client = "generic"
     name, manifest = PACKAGES[client]
     package = Path("skills") / name
     codex = client == "codex"
@@ -92,6 +142,10 @@ def fetch_package(git_path, output_dir, client, edition):
                 continue
 
             destination = output_dir / f"{client}-{edition}-{commit}"
+            if codex:
+                # Earlier installers cached the upstream MCP default for both editions.
+                destination = destination.with_name(destination.name + "-site")
+                config = codex_mcp_config(edition)
             if not destination.exists():
                 bundle = staging / "bundle"
                 (bundle / package.parent).mkdir(parents=True)
@@ -99,6 +153,10 @@ def fetch_package(git_path, output_dir, client, edition):
                 if codex:
                     (bundle / MARKETPLACE.parent).mkdir(parents=True)
                     shutil.copyfile(checkout / MARKETPLACE, bundle / MARKETPLACE)
+                    for path in codex_mcp_files(bundle / package):
+                        if path.is_symlink():
+                            raise OSError(f"Unexpected symbolic link: {path.name}")
+                        path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
                 try:
                     bundle.rename(destination)
                 except OSError:
@@ -109,16 +167,26 @@ def fetch_package(git_path, output_dir, client, edition):
             except SourceUnavailable as error:
                 raise OSError(f"Invalid existing installation source at {destination}: {error}") from error
 
+            package_dir = destination / package
+            single_entry = package.name in ("aitoearn", "doubao-skill-aitoearn")
             result = {
                 "source": source,
                 "commit": commit,
                 "edition": edition,
                 "package_dir": str(destination / package),
-                "readme": str(destination / package / "README.md"),
-                "instructions": str(destination / package / INSTALL_INSTRUCTIONS),
+                "readme": str(package_dir / ("SKILL.md" if single_entry else "README.md")),
+                "instructions": str(package_dir / ("SKILL.md" if single_entry else INSTALL_INSTRUCTIONS)),
             }
             if codex:
+                for path in codex_mcp_files(destination / package):
+                    try:
+                        matches = json.loads(path.read_text(encoding="utf-8")) == config
+                    except ValueError:
+                        matches = False
+                    if not matches:
+                        raise OSError(f"Cached {path.name} does not match edition {edition}: {destination}")
                 result["marketplace_root"] = str(destination)
+                result["mcp_name"], result["mcp_url"] = CODEX_MCP[edition]
             return result
 
     raise SourceUnavailable("Both official sources failed. No package was prepared.")
@@ -126,10 +194,12 @@ def fetch_package(git_path, output_dir, client, edition):
 
 def main():
     parser = argparse.ArgumentParser(description="Prepare an official AiToEarn plugin package.")
-    parser.add_argument("--client", required=True, choices=PACKAGES)
+    parser.add_argument("--client", required=True, help="Client name; other assistants use the shared skill.")
     parser.add_argument("--edition", required=True, choices=SOURCE_ORDER)
     parser.add_argument("--output-dir", type=Path, default=Path.home() / ".aitoearn" / "plugin-sources")
     args = parser.parse_args()
+    if not args.client.strip():
+        parser.error("--client must be a non-empty name.")
     git_path = shutil.which("git")
     if not git_path:
         parser.exit(1, "Git is required to prepare the package.\n")
