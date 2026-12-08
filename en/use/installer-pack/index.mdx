@@ -24,7 +24,7 @@ Keep the previous package available for rollback. Reuse an authorized AiToEarn c
 
 ### Choose your client
 
-Choose your client and send it the installation prompt to connect to the China site by default. To use the International site, use the prompt under “Switch between China and International versions” below.
+Choose your client and send it the installation prompt to connect to the China site by default. For a new International installation, expand “Install the International edition” under your client. If AiToEarn is already installed, use the site-switching prompts below.
 
 <Tabs className="flex-nowrap gap-x-2">
 <Tab title="Codex">
@@ -33,9 +33,17 @@ Choose your client and send it the installation prompt to connect to the China s
 
 **Copy and send**
 
-<Prompt description="China" actions={["copy"]}>
+<Prompt description="China (default)" actions={["copy"]}>
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn to install AiToEarn (aitoearn.cn) for Codex from the official package (https://atomgit.com/yikart/AitoEarn/tree/main/skills/codex-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
 </Prompt>
+
+<Accordion title="Install the International edition">
+
+<Prompt description="International" actions={["copy"]}>
+{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai to install AiToEarn (aitoearn.ai) for Codex from the official package (https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
+</Prompt>
+
+</Accordion>
 
 </Column>
 <Column>
@@ -56,9 +64,17 @@ To reauthorize the China site, run `python3 skills/aitoearn/scripts/login.py cn`
 
 **Copy and send**
 
-<Prompt description="China" actions={["copy"]}>
+<Prompt description="China (default)" actions={["copy"]}>
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition cn to install AiToEarn (aitoearn.cn) for Doubao from the official package (https://atomgit.com/yikart/AitoEarn/tree/main/skills/doubao-skill-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
 </Prompt>
+
+<Accordion title="Install the International edition">
+
+<Prompt description="International" actions={["copy"]}>
+{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition ai to install AiToEarn (aitoearn.ai) for Doubao from the official package (https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
+</Prompt>
+
+</Accordion>
 
 </Column>
 <Column>
@@ -81,6 +97,14 @@ If you haven’t installed the plugin market, copy this prompt into DeepSeek Har
 
 1. Open Plugins → Plugin Market in the app, search for `aitoearn`, and select Install. If you already have the market, start here.
 2. Select the edition, then follow the [DeepSeek Harness connection guide](https://github.com/yikart/AiToEarn/blob/main/skills/dsh-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md) to authorize and verify publishing channels.
+
+<Accordion title="Install the International edition">
+
+<Prompt description="Install the International edition" actions={["copy"]}>
+{"Install AiToEarn from the DeepSeek Harness plugin market and configure the plugin for the International site (site: ai) using its connection guide. Authorize with aitoearn login --site ai, verify the endpoint, and call list_channel_platforms. The endpoint is https://aitoearn.ai/api/ai/agent/mcp"}
+</Prompt>
+
+</Accordion>
 
 </Tab>
 
@@ -107,9 +131,17 @@ In WorkBuddy, open the Experts page and search for <code>aitoearn</code>. Open �
 
 Import the complete [shared skill directory](https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn) or use the installation prompts below. In chat, attach or paste SKILL.md, then add the guide for your task. Channel queries, media generation, and publishing require an authorized AiToEarn MCP connection.
 
-<Prompt description="China" actions={["copy"]}>
+<Prompt description="China (default)" actions={["copy"]}>
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn to install and enable the shared AiToEarn skill directory (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn), follow the returned instructions to connect to aitoearn.cn via OAuth, and verify publishing channels."}
 </Prompt>
+
+<Accordion title="Install the International edition">
+
+<Prompt description="International" actions={["copy"]}>
+{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition ai to install and enable the shared AiToEarn skill directory (https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn), follow the returned instructions to connect to aitoearn.ai via OAuth, and verify publishing channels."}
+</Prompt>
+
+</Accordion>
 
 </Tab>
 </Tabs>
