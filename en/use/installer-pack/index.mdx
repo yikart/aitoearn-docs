@@ -44,7 +44,7 @@ Choose your client and send it the installation prompt to connect to the China s
 
 Follow the bundled [connection guide](https://github.com/yikart/AiToEarn/blob/main/skills/codex-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md) to authorize and verify publishing channels.
 
-The China CLI equivalent is `codex mcp login aitoearn-cn --oauth-client-registration dcr --scopes mcp`. If adding MCP manually, select Streamable HTTP and enter only the name and URL.
+To reauthorize the China site, run `python3 skills/aitoearn/scripts/login.py cn` from the installed Codex plugin directory and open the link it prints. If adding MCP manually, select Streamable HTTP and enter only the name and URL.
 
 </Column>
 </Columns>
@@ -69,16 +69,6 @@ Follow the bundled [connection guide](https://github.com/yikart/AiToEarn/blob/ma
 
 </Column>
 </Columns>
-</Tab>
-
-<Tab title="Other AI assistants">
-
-Import the complete [shared skill directory](https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn) or use the installation prompts below. In chat, attach or paste SKILL.md, then add the guide for your task. Channel queries, media generation, and publishing require an authorized AiToEarn MCP connection.
-
-<Prompt description="China" actions={["copy"]}>
-{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn to install and enable the shared AiToEarn skill directory (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn), follow the returned instructions to connect to aitoearn.cn via OAuth, and verify publishing channels."}
-</Prompt>
-
 </Tab>
 
 <Tab title="Doubao">
@@ -112,6 +102,16 @@ If you haven’t installed the plugin market, copy this prompt into DeepSeek Har
 
 1. Open Plugins → Plugin Market in the app, search for `aitoearn`, and select Install. If you already have the market, start here.
 2. Select the edition, then follow the [DeepSeek Harness connection guide](https://github.com/yikart/AiToEarn/blob/main/skills/dsh-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md) to authorize and verify publishing channels.
+
+</Tab>
+
+<Tab title="Other AI assistants">
+
+Import the complete [shared skill directory](https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn) or use the installation prompts below. In chat, attach or paste SKILL.md, then add the guide for your task. Channel queries, media generation, and publishing require an authorized AiToEarn MCP connection.
+
+<Prompt description="China" actions={["copy"]}>
+{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn to install and enable the shared AiToEarn skill directory (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn), follow the returned instructions to connect to aitoearn.cn via OAuth, and verify publishing channels."}
+</Prompt>
 
 </Tab>
 </Tabs>
@@ -159,6 +159,32 @@ If it returns the channel directory, the plugin is connected.
 **Platforms show up but accounts don't**: Re-authorize by scanning the QR code under My Channels in AiToEarn, then have the agent query accounts again.
 
 **Publishing fails**: Have the agent read the failure reason and platform rules first; don't resubmit unchanged. Failed publishing tasks usually need a new publish flow.
+
+### The plugin is enabled but shows `auth_unverified` and no sign-in page opens
+
+Ask the Codex client where you installed the plugin to call `list_channel_platforms` on the selected site using its default configuration. A returned list confirms the current authorization works. If sign-in is required, ask the assistant to run `python3 skills/aitoearn/scripts/finish_install.py cn` from the installed Codex plugin directory (use `ai` for the International site) and send you the authorization link. Open it on the same computer and wait for the channel query to finish.
+
+### Why does Codex report `invalid_scope` after OAuth succeeds?
+
+If the error includes `refresh token missing requested scope`, Codex requested a permission during refresh that the credential was not granted. On macOS, the default Codex process can pick up an older Keychain entry even after a new browser login succeeds.
+
+1. Identify the failing connection. The China site uses `aitoearn-cn` (`aitoearn.cn`), and the International site uses `aitoearn` (`aitoearn.ai`).
+2. Ask the assistant to run `python3 skills/aitoearn/scripts/login.py cn` from the **installed plugin directory** (use `ai` for the International site). The script checks the previous login for that site, starts a new authorization, and queries channels with the default configuration after the callback. Open the link from this attempt and approve access.
+3. If the script says Codex could not confirm logout, ask the assistant for the full script path and run it in your local terminal with the same Codex profile. The script handles the selected site without requiring a manual Keychain edit.
+4. Open a fresh Codex chat and ask it to call `list_channel_platforms` on that site using the default configuration. A returned list confirms recovery. If it still fails, report the site, Codex version and redacted error. Keep authorization codes, tokens and callback URLs private.
+
+### Why does video generation report `Insufficient credits` when the channel query works?
+
+The channel query verifies the connection and authorization. Video submission also checks the credits available to the current account on that site for the requested model. For example:
+
+```text
+required=8.568 scope=seedance remaining=0 (general=0, seedance=0)
+```
+
+This request required 8.568 credits and had a usable balance of zero. The quote can change with the model, resolution or duration.
+
+1. Sign in to the same site and account you authorized. Check the general and Seedance credit balances. Add enough eligible credits to that account, or call `list_video_generation_models` and select settings covered by the available balance. Reauthorization is unnecessary.
+2. If the response contained only a balance error and no `taskId`, submit once after the balance covers the quote. If you already have a `taskId`, ask the assistant to check it with `get_generate_video_result` to avoid a duplicate submission.
 
 ## Uninstall
 

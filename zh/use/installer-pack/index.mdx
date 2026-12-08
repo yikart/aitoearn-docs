@@ -44,7 +44,7 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 按包内[连接指南](https://github.com/yikart/AiToEarn/blob/main/skills/codex-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md)完成授权并验证发布渠道。
 
-命令行可用 `codex mcp login aitoearn-cn --oauth-client-registration dcr --scopes mcp` 登录中国版。手动添加 MCP 时选「流式 HTTP」并只填名称与 URL。
+中国站需要重新授权时，从已安装的 Codex 插件根目录运行 `python3 skills/aitoearn/scripts/login.py cn`，打开脚本给出的授权链接。手动添加 MCP 时选「流式 HTTP」并只填名称与 URL。
 
 </Column>
 </Columns>
@@ -69,16 +69,6 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 </Column>
 </Columns>
-</Tab>
-
-<Tab title="其他 AI 助手">
-
-导入完整的[通用技能目录](https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn)，或使用下方提示词自动安装。普通聊天可上传或粘贴入口 SKILL.md，再按任务补充对应指南。查询渠道、生成媒体和发布需要已授权的 AiToEarn MCP 连接。
-
-<Prompt description="中国版" actions={["copy"]}>
-{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 使用 --client generic --edition cn 安装并启用通用 AiToEarn 技能目录 (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn)，按脚本返回的 instructions 连接 aitoearn.cn、完成 OAuth 并验证发布渠道。"}
-</Prompt>
-
 </Tab>
 
 <Tab title="豆包">
@@ -112,6 +102,16 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 1. 市场启用后，在客户端打开「插件 → 插件市场」，搜索 `aitoearn` 并安装。已经装好市场的用户可以直接从这一步开始。
 2. 选择站点后，按[DeepSeek Harness 连接指南](https://github.com/yikart/AiToEarn/blob/main/skills/dsh-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md)完成授权并验证发布渠道。
+
+</Tab>
+
+<Tab title="其他 AI 助手">
+
+导入完整的[通用技能目录](https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn)，或使用下方提示词自动安装。普通聊天可上传或粘贴入口 SKILL.md，再按任务补充对应指南。查询渠道、生成媒体和发布需要已授权的 AiToEarn MCP 连接。
+
+<Prompt description="中国版" actions={["copy"]}>
+{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 使用 --client generic --edition cn 安装并启用通用 AiToEarn 技能目录 (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn)，按脚本返回的 instructions 连接 aitoearn.cn、完成 OAuth 并验证发布渠道。"}
+</Prompt>
 
 </Tab>
 </Tabs>
@@ -159,6 +159,32 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 **能看到平台但看不到账号**：去 AiToEarn 的「我的频道」扫码授权，再让 agent 查询账号。
 
 **发布失败**：让 agent 读取失败原因和平台规则，不要原样重复提交；失败的发布任务需要重新创建发布流程。
+
+### 插件已启用，但显示 `auth_unverified`，也没有弹出授权页
+
+在安装插件的 Codex 中发送「请用默认配置调用当前站点的 `list_channel_platforms`」。能返回渠道列表就表示当前授权可用。如果需要登录，让助手从已安装插件的根目录运行 `python3 skills/aitoearn/scripts/finish_install.py cn`（国际站用 `ai`），把本次授权链接发给你。请在同一台电脑上打开链接，授权后等待助手返回渠道。
+
+### Codex 已提示 OAuth 成功，为什么查询渠道仍报 `invalid_scope`？
+
+如果错误里还有 `refresh token missing requested scope`，说明 Codex 在续期时请求的权限超出了这份凭据已获准的范围。在 macOS 上，即使浏览器刚完成授权，默认 Codex 也可能优先读到钥匙串里的旧记录。
+
+1. 确认出错的是哪个连接：中国站是 `aitoearn-cn`（`aitoearn.cn`），国际站是 `aitoearn`（`aitoearn.ai`）。
+2. 让助手从**已安装插件的根目录**运行 `python3 skills/aitoearn/scripts/login.py cn`（国际站用 `ai`）。脚本会检查该站点的旧登录、发起新授权，并在回调后用默认配置查询渠道。打开它这一次给出的链接并同意授权。
+3. 如果脚本提示「默认 Codex 未确认已退出该站点」，让助手给出脚本的完整路径，在本机终端用同一 Codex 用户配置运行该脚本。这个步骤只处理所选站点，无需手动编辑钥匙串。
+4. 授权后新开一个 Codex 会话，发送「用默认配置调用该站点的 `list_channel_platforms`」。以实际返回渠道为恢复依据。如果仍失败，记录站点、Codex 版本和脱敏后的错误；排查时请勿分享授权码、令牌或浏览器回调地址。
+
+### 能查到渠道，为什么生成视频提示 `Insufficient credits`（积分不足）？
+
+渠道查询验证的是连接和授权。提交视频时，服务还会检查当前站点、当前账号可用于该模型的积分。例如：
+
+```text
+required=8.568 scope=seedance remaining=0 (general=0, seedance=0)
+```
+
+这次提交需要 8.568 积分，可用余额为 0。这是一次具体请求的报价；模型、分辨率或时长改变后，应以新报价为准。
+
+1. 登录刚才授权的站点和账号，查看通用积分及 Seedance 专项积分。余额不足时，在该账号补足可用积分，或先查询 `list_video_generation_models` 选择余额可覆盖的规格。无需重新授权。
+2. 如果这次只返回余额错误，没有 `taskId`，余额足够后再提交一次。如果已经拿到 `taskId`，让助手用 `get_generate_video_result` 查询原任务，避免重复提交。
 
 ## 卸载
 
