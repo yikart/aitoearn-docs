@@ -11,7 +11,7 @@ The plugin is not another model. It adds AiToEarn's image, video, audio, cloud e
 
 ### Prerequisites
 
-- **AI client**: Codex, Claude Code, DeepSeek Harness, Doubao, or any other assistant that accepts text.
+- **AI client**: Codex, DeepSeek Harness, Doubao, or any other assistant that accepts text.
 - **Account for AiToEarn tool calls**: An account on [aitoearn.cn](https://aitoearn.cn) or [aitoearn.ai](https://aitoearn.ai) is all you need. The plugin now uses OAuth — **no API Key anymore**. You authorize in the browser after installing.
 
 <Warning>
@@ -45,27 +45,6 @@ Choose your client and send it the installation prompt to connect to the China s
 Follow the bundled [connection guide](https://github.com/yikart/AiToEarn/blob/main/skills/codex-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md) to authorize and verify publishing channels.
 
 To reauthorize the China site, run `python3 skills/aitoearn/scripts/login.py cn` from the installed Codex plugin directory and open the link it prints. If adding MCP manually, select Streamable HTTP and enter only the name and URL.
-
-</Column>
-</Columns>
-</Tab>
-
-<Tab title="Claude Code">
-<Columns cols={2}>
-<Column>
-
-**Copy and send**
-
-<Prompt description="China" actions={["copy"]}>
-{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition cn to install AiToEarn (aitoearn.cn) for Claude Code from the official package (https://atomgit.com/yikart/AitoEarn/tree/main/skills/claude-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
-</Prompt>
-
-</Column>
-<Column>
-
-**Connect and authorize**
-
-Follow the bundled [connection guide](https://github.com/yikart/AiToEarn/blob/main/skills/claude-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md) to authorize and verify publishing channels.
 
 </Column>
 </Columns>

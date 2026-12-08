@@ -11,7 +11,7 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 ### 前置条件
 
-- **AI 客户端**：Codex、Claude Code、DeepSeek Harness、豆包，或其他可接收文本的 AI 助手。
+- **AI 客户端**：Codex、DeepSeek Harness、豆包，或其他可接收文本的 AI 助手。
 - **调用 AiToEarn 工具时所需的账号**：能登录 [aitoearn.cn](https://aitoearn.cn) 或 [aitoearn.ai](https://aitoearn.ai) 即可。插件已全面改用 OAuth 鉴权，**不再需要 API Key**；安装后按提示在浏览器完成授权。
 
 <Warning>
@@ -45,27 +45,6 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 按包内[连接指南](https://github.com/yikart/AiToEarn/blob/main/skills/codex-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md)完成授权并验证发布渠道。
 
 中国站需要重新授权时，从已安装的 Codex 插件根目录运行 `python3 skills/aitoearn/scripts/login.py cn`，打开脚本给出的授权链接。手动添加 MCP 时选「流式 HTTP」并只填名称与 URL。
-
-</Column>
-</Columns>
-</Tab>
-
-<Tab title="Claude Code">
-<Columns cols={2}>
-<Column>
-
-**复制并发送**
-
-<Prompt description="中国版" actions={["copy"]}>
-{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client claude-code --edition cn 为 Claude Code 安装 AiToEarn（aitoearn.cn，包地址 https://atomgit.com/yikart/AitoEarn/tree/main/skills/claude-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
-</Prompt>
-
-</Column>
-<Column>
-
-**连接并授权**
-
-按包内[连接指南](https://github.com/yikart/AiToEarn/blob/main/skills/claude-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md)完成授权并验证发布渠道。
 
 </Column>
 </Columns>
