@@ -24,7 +24,7 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 ### 选择客户端
 
-有安装提示词的客户端，请复制所选版本的提示词并粘贴到客户端对话框。每个客户端只安装一个版本。
+选择客户端，将安装提示词发给助手，默认连接中国站。如需使用国际站，使用下方“切换中国版 / 国际版”中的提示词。
 
 <Tabs className="flex-nowrap gap-x-2">
 <Tab title="Codex">
@@ -35,10 +35,6 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 <Prompt description="中国版" actions={["copy"]}>
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client codex --edition cn 为 Codex 安装 AiToEarn（aitoearn.cn，包地址 https://atomgit.com/yikart/AitoEarn/tree/main/skills/codex-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
-</Prompt>
-
-<Prompt description="国际版" actions={["copy"]}>
-{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client codex --edition ai 为 Codex 安装 AiToEarn（aitoearn.ai，包地址 https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
 
 </Column>
@@ -64,10 +60,6 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client claude-code --edition cn 为 Claude Code 安装 AiToEarn（aitoearn.cn，包地址 https://atomgit.com/yikart/AitoEarn/tree/main/skills/claude-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
 
-<Prompt description="国际版" actions={["copy"]}>
-{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client claude-code --edition ai 为 Claude Code 安装 AiToEarn（aitoearn.ai，包地址 https://github.com/yikart/AiToEarn/tree/main/skills/claude-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
-</Prompt>
-
 </Column>
 <Column>
 
@@ -87,10 +79,6 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 使用 --client generic --edition cn 安装并启用通用 AiToEarn 技能目录 (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn)，按脚本返回的 instructions 连接 aitoearn.cn、完成 OAuth 并验证发布渠道。"}
 </Prompt>
 
-<Prompt description="国际版" actions={["copy"]}>
-{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 使用 --client generic --edition ai 安装并启用通用 AiToEarn 技能目录 (https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn)，按脚本返回的 instructions 连接 aitoearn.ai、完成 OAuth 并验证发布渠道。"}
-</Prompt>
-
 </Tab>
 
 <Tab title="豆包">
@@ -101,10 +89,6 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 <Prompt description="中国版" actions={["copy"]}>
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition cn 为 豆包 安装 AiToEarn（aitoearn.cn，包地址 https://atomgit.com/yikart/AitoEarn/tree/main/skills/doubao-skill-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
-</Prompt>
-
-<Prompt description="国际版" actions={["copy"]}>
-{"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition ai 为 豆包 安装 AiToEarn（aitoearn.ai，包地址 https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
 
 </Column>
@@ -134,13 +118,25 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 ## 切换中国版 / 国际版
 
-两个版本的授权不通用，任何时候只保留一个连接。切换步骤：
+在已安装 AiToEarn 的助手中，发送切换到目标站点的提示词。两个站点分别授权。
+
+<Prompt description="中国版 → 国际版" actions={["copy"]}>
+{"请按当前客户端的连接指南将 AiToEarn 切换到国际版（使用安装脚本时传 --edition ai），只启用目标站点的 AiToEarn 连接 https://aitoearn.ai/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。"}
+</Prompt>
+
+<Prompt description="国际版 → 中国版" actions={["copy"]}>
+{"请按当前客户端的连接指南将 AiToEarn 切换到中国版（使用安装脚本时传 --edition cn），只启用目标站点的 AiToEarn 连接 https://aitoearn.cn/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。"}
+</Prompt>
+
+<Accordion title="手动切换站点">
 
 1. 在客户端的 MCP/连接器管理页删除当前 AiToEarn 连接（`aitoearn-cn` 或 `aitoearn`）；DeepSeek Harness 改为运行 `aitoearn logout`。
 2. 按目标版本重新添加：中国版 `aitoearn-cn` + `https://aitoearn.cn/api/ai/agent/mcp`；国际版 `aitoearn` + `https://aitoearn.ai/api/ai/agent/mcp`。DeepSeek Harness 用 `aitoearn login`（中国版）或 `aitoearn login --site ai`（国际版）重新登录。
 3. 重新完成 OAuth 授权，新会话发送「列出可用的发布渠道」验证。
 
 切换前请查看对应客户端的连接指南。
+
+</Accordion>
 
 ## 验证安装
 

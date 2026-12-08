@@ -24,7 +24,7 @@ Keep the previous package available for rollback. Reuse an authorized AiToEarn c
 
 ### Choose your client
 
-For clients with install prompts, copy the prompt for your chosen edition and paste it into the client’s chat. Install one edition per client.
+Choose your client and send it the installation prompt to connect to the China site by default. To use the International site, use the prompt under “Switch between China and International versions” below.
 
 <Tabs className="flex-nowrap gap-x-2">
 <Tab title="Codex">
@@ -35,10 +35,6 @@ For clients with install prompts, copy the prompt for your chosen edition and pa
 
 <Prompt description="China" actions={["copy"]}>
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition cn to install AiToEarn (aitoearn.cn) for Codex from the official package (https://atomgit.com/yikart/AitoEarn/tree/main/skills/codex-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
-</Prompt>
-
-<Prompt description="International" actions={["copy"]}>
-{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client codex --edition ai to install AiToEarn (aitoearn.ai) for Codex from the official package (https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
 </Prompt>
 
 </Column>
@@ -64,10 +60,6 @@ The China CLI equivalent is `codex mcp login aitoearn-cn --oauth-client-registra
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition cn to install AiToEarn (aitoearn.cn) for Claude Code from the official package (https://atomgit.com/yikart/AitoEarn/tree/main/skills/claude-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
 </Prompt>
 
-<Prompt description="International" actions={["copy"]}>
-{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client claude-code --edition ai to install AiToEarn (aitoearn.ai) for Claude Code from the official package (https://github.com/yikart/AiToEarn/tree/main/skills/claude-plugin-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
-</Prompt>
-
 </Column>
 <Column>
 
@@ -87,10 +79,6 @@ Import the complete [shared skill directory](https://github.com/yikart/AiToEarn/
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition cn to install and enable the shared AiToEarn skill directory (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn), follow the returned instructions to connect to aitoearn.cn via OAuth, and verify publishing channels."}
 </Prompt>
 
-<Prompt description="International" actions={["copy"]}>
-{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client generic --edition ai to install and enable the shared AiToEarn skill directory (https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn), follow the returned instructions to connect to aitoearn.ai via OAuth, and verify publishing channels."}
-</Prompt>
-
 </Tab>
 
 <Tab title="Doubao">
@@ -101,10 +89,6 @@ Import the complete [shared skill directory](https://github.com/yikart/AiToEarn/
 
 <Prompt description="China" actions={["copy"]}>
 {"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition cn to install AiToEarn (aitoearn.cn) for Doubao from the official package (https://atomgit.com/yikart/AitoEarn/tree/main/skills/doubao-skill-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
-</Prompt>
-
-<Prompt description="International" actions={["copy"]}>
-{"Follow https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md with --client doubao --edition ai to install AiToEarn (aitoearn.ai) for Doubao from the official package (https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn), then follow the bundled guide to authorize the connection and verify the publishing channels."}
 </Prompt>
 
 </Column>
@@ -134,13 +118,25 @@ If you haven’t installed the plugin market, copy this prompt into DeepSeek Har
 
 ## Switch between China and International versions
 
-Authorizations for the two versions are not interchangeable, and only one connection should exist at a time. To switch:
+In the assistant where AiToEarn is installed, send the prompt for your target site. Each site has its own OAuth authorization.
+
+<Prompt description="China → International" actions={["copy"]}>
+{"Follow this client’s connection guide to switch AiToEarn to the International edition (use --edition ai if running the installer). Keep only the AiToEarn connection for https://aitoearn.ai/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels."}
+</Prompt>
+
+<Prompt description="International → China" actions={["copy"]}>
+{"Follow this client’s connection guide to switch AiToEarn to the China edition (use --edition cn if running the installer). Keep only the AiToEarn connection for https://aitoearn.cn/api/ai/agent/mcp enabled. If OAuth is required, send me the authorization link. Once authorized, verify the active connection URL and call list_channel_platforms to list publishing channels."}
+</Prompt>
+
+<Accordion title="Switch sites manually">
 
 1. Delete the current AiToEarn connection (`aitoearn-cn` or `aitoearn`) in the client's MCP/connector settings; on DeepSeek Harness, run `aitoearn logout` instead.
 2. Re-add the target version: China version `aitoearn-cn` + `https://aitoearn.cn/api/ai/agent/mcp`; International version `aitoearn` + `https://aitoearn.ai/api/ai/agent/mcp`. On DeepSeek Harness, log in again with `aitoearn login` (China) or `aitoearn login --site ai` (International).
 3. Complete OAuth authorization again, then verify in a new session with "List my available publishing channels".
 
 See the bundled connection guide for your client’s switching steps.
+
+</Accordion>
 
 ## Verify
 
