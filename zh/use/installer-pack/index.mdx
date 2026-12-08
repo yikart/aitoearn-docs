@@ -121,11 +121,11 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 在已安装 AiToEarn 的助手中，发送切换到目标站点的提示词。两个站点分别授权。
 
 <Prompt description="中国版 → 国际版" actions={["copy"]}>
-{"请按当前客户端的连接指南将 AiToEarn 切换到国际版（使用安装脚本时传 --edition ai），只启用目标站点的 AiToEarn 连接 https://aitoearn.ai/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。"}
+{"请按当前客户端的连接指南将 AiToEarn 切换到国际版（使用安装脚本时传 --edition ai），只启用目标站点的 AiToEarn 连接。如果需要 OAuth，请把本次授权链接发给我。授权后核对连接地址并调用 list_channel_platforms 列出发布渠道。目标地址为 https://aitoearn.ai/api/ai/agent/mcp"}
 </Prompt>
 
 <Prompt description="国际版 → 中国版" actions={["copy"]}>
-{"请按当前客户端的连接指南将 AiToEarn 切换到中国版（使用安装脚本时传 --edition cn），只启用目标站点的 AiToEarn 连接 https://aitoearn.cn/api/ai/agent/mcp。如果需要 OAuth，请把本次授权链接发给我；授权有效后核对实际连接地址，并调用 list_channel_platforms 列出发布渠道。"}
+{"请按当前客户端的连接指南将 AiToEarn 切换到中国版（使用安装脚本时传 --edition cn），只启用目标站点的 AiToEarn 连接。如果需要 OAuth，请把本次授权链接发给我。授权后核对连接地址并调用 list_channel_platforms 列出发布渠道。目标地址为 https://aitoearn.cn/api/ai/agent/mcp"}
 </Prompt>
 
 <Accordion title="手动切换站点">
