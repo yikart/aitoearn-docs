@@ -24,7 +24,7 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 
 ### 选择客户端
 
-选择客户端，将安装提示词发给助手，默认连接中国站。首次使用国际站，展开所选客户端下的“首次安装国际版”。已经安装 AiToEarn 的用户可使用下方的站点切换提示词。
+选择客户端，将安装提示词发给助手，默认连接中国站。首次使用国际站，请复制同一客户端下的“国际版”提示词。已经安装 AiToEarn 的用户可使用下方的站点切换提示词。
 
 <Tabs className="flex-nowrap gap-x-2">
 <Tab title="Codex">
@@ -37,13 +37,9 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client codex --edition cn 为 Codex 安装 AiToEarn（aitoearn.cn，包地址 https://atomgit.com/yikart/AitoEarn/tree/main/skills/codex-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
 
-<Accordion title="首次安装国际版">
-
 <Prompt description="国际版" actions={["copy"]}>
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client codex --edition ai 为 Codex 安装 AiToEarn（aitoearn.ai，包地址 https://github.com/yikart/AiToEarn/tree/main/skills/codex-plugin-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
-
-</Accordion>
 
 </Column>
 <Column>
@@ -68,13 +64,9 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition cn 为 豆包 安装 AiToEarn（aitoearn.cn，包地址 https://atomgit.com/yikart/AitoEarn/tree/main/skills/doubao-skill-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
 
-<Accordion title="首次安装国际版">
-
 <Prompt description="国际版" actions={["copy"]}>
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 用参数 --client doubao --edition ai 为 豆包 安装 AiToEarn（aitoearn.ai，包地址 https://github.com/yikart/AiToEarn/tree/main/skills/doubao-skill-aitoearn ），并按包内连接指南引导我授权和验证发布渠道。"}
 </Prompt>
-
-</Accordion>
 
 </Column>
 <Column>
@@ -98,13 +90,13 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 1. 市场启用后，在客户端打开「插件 → 插件市场」，搜索 `aitoearn` 并安装。已经装好市场的用户可以直接从这一步开始。
 2. 选择站点后，按[DeepSeek Harness 连接指南](https://github.com/yikart/AiToEarn/blob/main/skills/dsh-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md)完成授权并验证发布渠道。
 
-<Accordion title="首次安装国际版">
-
-<Prompt description="首次安装国际版" actions={["copy"]}>
-{"请通过 DeepSeek Harness 插件市场安装 AiToEarn，并按包内连接指南将此插件配置为国际站（site: ai）。用 aitoearn login --site ai 完成授权，核对连接地址并调用 list_channel_platforms 验证。目标地址为 https://aitoearn.ai/api/ai/agent/mcp"}
+<Prompt description="中国版（默认）" actions={["copy"]}>
+{"请通过 DeepSeek Harness 插件市场安装 AiToEarn 中国版，并按包内连接指南用 aitoearn login 完成授权。核对连接地址并调用 list_channel_platforms 验证。目标地址为 https://aitoearn.cn/api/ai/agent/mcp"}
 </Prompt>
 
-</Accordion>
+<Prompt description="国际版" actions={["copy"]}>
+{"请通过 DeepSeek Harness 插件市场安装 AiToEarn，并按包内连接指南将此插件配置为国际站（site: ai）。用 aitoearn login --site ai 完成授权，核对连接地址并调用 list_channel_platforms 验证。目标地址为 https://aitoearn.ai/api/ai/agent/mcp"}
+</Prompt>
 
 </Tab>
 
@@ -135,13 +127,9 @@ description: 按客户端安装 AiToEarn 中国版或国际版，并完成 OAuth
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 使用 --client generic --edition cn 安装并启用通用 AiToEarn 技能目录 (https://atomgit.com/yikart/AitoEarn/tree/main/skills/aitoearn)，按脚本返回的 instructions 连接 aitoearn.cn、完成 OAuth 并验证发布渠道。"}
 </Prompt>
 
-<Accordion title="首次安装国际版">
-
 <Prompt description="国际版" actions={["copy"]}>
 {"请按 https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md 使用 --client generic --edition ai 安装并启用通用 AiToEarn 技能目录 (https://github.com/yikart/AiToEarn/tree/main/skills/aitoearn)，按脚本返回的 instructions 连接 aitoearn.ai、完成 OAuth 并验证发布渠道。"}
 </Prompt>
-
-</Accordion>
 
 </Tab>
 </Tabs>
