@@ -521,6 +521,7 @@
                 "group": "插件安装",
                 "pages": [
                   "zh/use/installer-pack/index",
+                  "zh/use/plugin-guide/index",
                   "zh/use/installer-pack/source-selector"
                 ]
               },
@@ -880,7 +881,8 @@
               {
                 "group": "Install plugin",
                 "pages": [
-                  "en/use/installer-pack/index"
+                  "en/use/installer-pack/index",
+                  "en/use/plugin-guide/index"
                 ]
               },
               {

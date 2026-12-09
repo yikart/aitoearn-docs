@@ -1,0 +1,480 @@
+---
+title: 插件使用教程
+description: AitoEarn Skill 插件与通用 AI 助手的能力对比、三大核心能力，以及 WorkBuddy 和各 Agent 平台的使用步骤。
+---
+
+<Tip>
+AitoEarn 是一个 AI 内容运营助手。你在对话框里说清楚想做什么，它自己拆步骤、调工具，把内容做出来、发出去，还能帮你接赚钱的任务。对比传统Agent，能力更加全面、更加强大！
+</Tip>
+
+## Aitoearn Skill插件与通用 AI 助手的能力对比
+
+通用 AI 助手（以 WorkBuddy 为代表）擅长理解与生成，但它不是一个内容运营系统。下表比较的是两者的**原生开箱能力**。
+
+先说说当你安装了Aitoearn插件之后，最明显的能力：
+
+| 能力维度 | 通用 AI 助手（WorkBuddy、豆包） | AiToEarn |
+|---|---|---|
+| 短视频生产 | 需要详细写出脚本、分镜、片段等，成片仍需外部工具剪辑与导出 | 一句话，视频的脚本、画面、配音、剪辑、导出在同一处完成，无需复杂操作流程 |
+| 文章与图文 | 可产出正文，封面、排版与平台格式需人工搬运 | 说出需求之后，正文内容、封面、排版、配图、格式全都搞定，可直接发布使用 |
+| 跨平台分发 | 无内置发布通路，需逐个平台手动上传 | 账号授权后一键分发至 14 家平台，格式自动适配 |
+| 账号与矩阵 | 不管理平台授权，多账号需人工切换 | 账号集中授权、分组管理，支持矩阵批量发布 |
+| 赚钱 | 无任务大厅，无法接单、提交与结算 | 对话发起后自动匹配任务、提交成果 |
+| 操作方式 | 需要你逐步描述每一步做什么 | 交代目标即可，系统自行拆解并执行 |
+| 结果回流 | 需自行到各平台后台取数 | 发布记录与任务状态在同一工作台可查 |
+
+---
+
+### 短视频生产的区别（相同提示词）：
+
+<Accordion title="完整提示词">
+  **【整体设定】**
+
+  16:9，12 秒，院线级二战战争片，第一人称主观视角（POV），镜头即一名冲锋士兵的双眼视野；强代入感，观众以士兵身份冲锋陷阵。电影级写实影像，35mm 胶片结合数字摄影，高动态范围，暖灰硝烟色调，二战年代装备，硝烟与晨雾层次丰富，动作清晰有冲击力。全程不出现第三人称旁白视角，不露脸对镜头说话；近身对抗不渲染血腥伤口。
+
+  **【主提示词】**
+
+  第一人称冲锋视角，视野下缘偶尔瞥见自己戴军用手套的手、步枪枪身与头盔边缘，镜头随步伐产生轻微颠簸和呼吸起伏，急促但不失控。双脚踩过浅滩、湿沙与瓦砾，沙粒与烟尘在近景飞散。背景是压境的战场：螺旋桨战机群掠过灰暗天空，远处大炮齐射、闪光忽明忽暗，坦克纵队在后方沙丘间推进，登陆艇停在滩头；这些重装备始终作为远景背景与环境轰鸣存在，不抢第一视角的主体动作。沿途沙袋掩体、铁丝网、弹坑与泥泞地面依次后退，硝烟扑面而来，光线为阴天散射光夹杂炮火暖光点缀，浅景深让近景动作清晰、远景战场柔和虚化。
+
+  0.0–2.5s：POV 开场，视野下方是自己握枪的手套与步枪，镜头踏过登岸后的浅水与湿沙，呼吸起伏明显；远处机群轰鸣掠过，海面与滩头炮火闪光连绵，登陆艇舱门还停在身后，步伐踉跄而坚定地冲向滩头。
+
+  2.5–5.0s：沿沙袋防线向前冲锋，镜头左右快速扫视两侧：背景中大口径火炮接连齐射，炮口焰照亮烟尘，坦克碾过沙丘推进；近处子弹掠过扬起沙粒，身旁并肩冲锋的战友以背影掠过视野，脚步不停，尘土扑面。
+
+  5.0–8.5s：掩体转角处一名敌方士兵扑到近前，POV 视角直接近身对抗：抬手格挡住对方武器，身体重心随扭打倾斜，手臂与步枪在画面下缘用力，双方近身推搡、卡位、缠斗，尘土与汗意在近处晃动；动作紧贴、节奏急促，以力量对抗和格挡挣脱为主，不出现残肢、血浆与伤口特写。
+
+  8.5–12.0s：挣脱后猛地转身继续向前冲，视角越过破损沙袋冲向阵地纵深，背景机群压过天空，炮火在远处连成一片暖色光点；镜头保持冲锋颠簸，最后视线落向前方开阔的战壕与阵地，画面在行进感中收束，硝烟中透出微弱天光。
+
+  **【镜头与表演细节】**
+
+  - 主观镜头运动：步伐颠簸、呼吸起伏、转身急停带来的轻微晃动，近身缠斗时画面随重心倾斜，不做稳定器般平滑；但避免剧烈失控乱甩。
+  - 入画元素：手套、步枪、头盔边缘、袖口、挂载装备偶尔进入视野下缘；近景手指握力与动作细节真实。
+  - 环境细节：湿沙脚印、弹坑积水、沙袋纤维、铁丝网锈蚀、装甲油污、硝烟颗粒与浮尘；泥土与海水溅在镜片边缘形成细小水珠泥点。
+  - 光线与色彩：整体灰褐暖调，炮火与炮口焰为暖色点缀，天空阴沉；暗部保留层次，不死黑；近景人物装备细节锐利。
+  - 节奏：开场急促登岸 → 中段冲锋压迫 → 近身对抗高潮 → 挣脱继续突进，12 秒内情绪持续上扬。
+
+  **【反向提示词】**
+
+  第三人称视角，旁观者镜头，人物正脸对镜头，对着镜头说话，现代武器，喷气式飞机，导弹，火箭筒，科幻装备，激光武器，未来感载具，卡通动画，游戏低多边形，塑料质感装备，血腥画面，残肢断臂，血浆飞溅，伤口特写，尸体特写，面部扭曲，人物畸形，多余手指，多余肢体，肢体穿模，装备型号穿帮，现代军装，现代车辆，街道城市现代建筑，文字，水印，品牌 logo，字幕乱码，镜头过度平滑像稳定器，画面剧烈失控抖动，快速乱甩镜头，眩晕拖影，比例失调，装备结构错误，海水浑浊发灰，低清晰度，模糊，噪点颗粒，过曝死白，暗部死黑一片，构图拥挤，主体被裁切。
+</Accordion>
+
+产出内容
+
+<Columns cols={2}>
+<Column>
+
+**workBuddy直出成果：**
+
+<video src="https://assets.aitoearn.cn/001/docs/show2.mp4" controls />
+
+</Column>
+<Column>
+
+**workBuddy+Aitoearn插件成果：**
+
+<video src="https://assets.aitoearn.cn/001/docs/show1.mp4" controls />
+
+</Column>
+</Columns>
+
+### 图片生产区别（相同提示词）：
+
+制作一个奢华高端风格的NFC碰碰贴海报，9：16，高级感拉满。
+
+圆环内写：解锁手机，碰一下
+
+标语：不用拍不用剪，轻松打卡领优惠
+
+平台logo：抖音、快手、小红书、大众点评、美团，微信、高德地图、连wifi
+
+产出内容
+
+<Columns cols={2}>
+<Column>
+
+**workBuddy直出成果：**
+
+![poster-workbuddy](/assets/use/plugin-guide/poster-workbuddy.png)
+
+</Column>
+<Column>
+
+**workBuddy+Aitoearn插件成果：**
+
+![poster-aitoearn](/assets/use/plugin-guide/poster-aitoearn.png)
+
+</Column>
+</Columns>
+
+### 内容产出后发布的区别（相同提示词）：
+
+<Columns cols={2}>
+<Column>
+
+**work Buddy：**
+
+![publish-workbuddy](/assets/use/plugin-guide/publish-workbuddy.jpg)
+
+</Column>
+<Column>
+
+**work Buddy+Aitoearn插件：**
+
+![publish-aitoearn](/assets/use/plugin-guide/publish-aitoearn.png)
+
+</Column>
+</Columns>
+
+产出内容
+
+<Columns cols={2}>
+<Column>
+
+work Buddy直出成果：<span style={{ backgroundColor: 'rgb(251,191,188)', color: '#000' }}>无法发布内容</span>
+
+</Column>
+<Column>
+
+work Buddy+Aitoearn插件成果：<span style={{ backgroundColor: 'rgba(183,237,177,0.8)', color: '#000' }}>自动发送且带标题话题</span>
+
+![publish-kuaishou](/assets/use/plugin-guide/publish-kuaishou.png)
+
+</Column>
+</Columns>
+
+普通 AI 助手聊完，交给你的往往是一个文件，后面的事还得自己来。AitoEarn 把生成、剪辑、处理、发布、接单放在了同一个对话里。
+
+用一句话概括差异：**通用助手交付的是「一段内容」，AiToEarn 交付的是「一条已经发出去、并且可能带来收益的内容」。**
+
+---
+
+## Aitoearn还有什么能力？
+
+这 100 多项能力按九大类组织，下表是全貌，找工具的时候心里有个地图：
+
+| 能力分类 | 项数 | 主要能干什么 |
+|---|---|---|
+| **发布能力** | 14 | 一键分发到 14 个平台，国内站 6 个、国际站 8 个，成片、封面、标题、话题按各站规格自动适配 |
+| **通用能力** | 16 | 文生视频、图生视频、视频改写续写、首尾帧控制、全模态参考、联网搜索生成、文生图、参考图生图、同步配音、AI 配音旁白、音效环境音、音色语速调节、20+ 模型随心换、按预算选模型、自动完成赚钱任务 |
+| **剪辑能力** | 12 | 剪辑工程管理、时间线预览、7 类元素编辑、元素分割、轨道管理、转场、LUT 调色、特效滤镜、文字排版、倍速裁剪、涟漪联动、试运行校验 |
+| **视频工具** | 17 | 三档画质增强、极智超清、字幕擦除、视频转码转封装、场景切分、智能语义切片、语音转字幕 ASR、硬字幕 OCR、视频抠图、抽帧、暗水印、画质检测、人脸打码、人脸融合 |
+| **图像工具** | 13 | 画质增强与评估、人脸打码、擦除修复、移除背景、文字识别、智能裁剪、智能扩图、集智瘦身、图像翻译、电商牛皮癣擦除、电商万创、基础编辑 |
+| **剪辑工具** | 17 | 智能剪辑、音视频拼接裁剪调速、音频提取与混音、音量淡入淡出、音视频合成、图片转视频、画面变换、加字幕加图片、滤镜透镜、截帧取动图、高斯模糊、文字生成滚屏视频 |
+| **音频工具** | 3 | 配音旁白、音效环境音、音色与语速调节 |
+| **理解与生成** | 10 | 视频理解与智能策略、高光智剪（短剧、小游戏、影视拆条）、高光片段提取、剧情故事线分析、剧本还原、解说视频生成（含短剧行业模型） |
+| **生成前后处理** | 3 | AIGC 视频质量评估、深度动作捕捉、语音局部编辑 |
+
+名字不用一一记住，对话里直接说要做什么，Agent 自己会对应到具体工具，部分能力还在逐步开放中。下面挑几个重点，说说这些能力实际干活时怎么用。
+
+### 内容生成：一句话出视频、出图、出配音
+
+这是最常用的一类，16 项通用能力基本覆盖了从想法到半成品的全过程：
+
+- 视频：文生视频、图生视频、视频改写编辑、扩展续写、首尾帧控制，还能喂图、喂视频、喂音频做全模态参考，生成时可以实时联网查资料
+- 图片：一句话出海报、封面、产品图；参考图生图最多支持 14 张参考图锁定风格
+- 声音：画面和配音一次生成，也能单独做 AI 配音旁白、音效环境音，声线、语速、语调都能调
+- 模型：Seedance 全系等 20 多个模型随手切换，还能按积分预算挑性价比型号
+
+### 专业剪辑：不用再开剪辑软件
+
+剪辑能力和剪辑工具加起来 29 项，粗活细活都能在对话里干完。工程层面有剪辑工程管理、时间线预览、轨道管理、元素精准分割、涟漪剪辑和试运行校验；效果层面有转场、LUT 调色、特效滤镜、文字排版、倍速裁剪。常用的智能剪辑、音视频拼接裁剪、调速、音频提取和混音、加字幕加图片、图片转视频、视频截动图、文字生成滚屏视频也都在里面。
+
+### 视频和图像工具箱：后期处理不用求人
+
+视频工具 17 项，包含三档画质增强、极智超清、字幕擦除、视频转码转封装、场景切分、智能语义切片、语音转字幕 ASR、画面硬字幕 OCR、视频抠图、抽帧、暗水印、画质检测，还有人脸打码和人脸融合。
+
+图像工具 13 项，做电商和自媒体尤其顺手：智能扩图、移除背景出透明底 PNG、擦除图里的文字和图标、图像翻译、智能裁剪、集智瘦身，以及电商牛皮癣擦除、电商万创（拿商品图智能生成营销背景和场景图）。
+
+### 理解与生成：长视频也能让 Agent 看懂
+
+10 项理解类能力负责「看片子」：视频理解、高光片段提取、高光智剪（短剧、小游戏、影视拆条都支持）、剧情故事线分析、剧本还原、解说视频生成，还有面向短剧行业的解说模型。另外 3 项生成前后处理能力，分别是 AIGC 视频质量评估、深度动作捕捉和语音局部编辑——改一句话就能局部替换配音，音色情绪不变。
+
+### 一键发布：14 个平台，说一句就发
+
+成片、封面、标题、话题一次备好，按各平台规格自动适配，横版竖版都支持。国内站 6 个平台（抖音、小红书、快手、微信视频号、哔哩哔哩、微信公众号），国际站 8 个平台（YouTube、Pinterest、X、TikTok、Facebook、Instagram、Threads、LinkedIn），一次点击、全自动分发。
+
+### 对话即变现：说一句话，帮你完成赚钱任务
+
+通用能力里第一项就是「自动完成任务」。想赚收益的时候，在对话里说明意图，它会去任务大厅匹配评论互动、推广、海外短剧推广这类任务，确认后按要求做完、提交、等验收，收益归集到账户，可以在平台内提现。品牌方也可以反过来发悬赏任务，同一个平台既能接单也能发单。
+
+这 100 多项能力不用背名字，也不用学参数，平时怎么说话就怎么提需求，Agent 自己去找对应的工具。
+
+### 谁适合用
+
+- 一个人扛好几个账号的个人创作者，想把重复劳动交出去，专心做内容
+- 管理多账号矩阵的运营团队，需要批量出稿、统一分发和看数据
+- 想找创作者做推广的品牌、广告主，以及需要线上引流的线下门店
+
+国内用户用 aitoearn.cn，做海外平台用 aitoearn.ai，按自己运营的平台选就好。项目本身是开源的，技术团队也可以自己私有化部署。
+
+## 三大核心能力
+
+### （一）一键创作：短视频、文章、图文
+
+三种内容形态共用同一个入口，不需要在工具之间搬运素材。
+
+**短视频**——给出主题或一句需求，系统生成脚本、画面与配音，完成剪辑后直接输出成片。不满意的地方用日常语言提要求，比如「开头三秒再抓人一点」「这段节奏慢下来」，系统在原稿上改，不用重做。
+
+**文章**——面向公众号等长文场景，正文、标题、摘要与首图一次性成型，排版按发布平台的结构生成。
+
+**图文**——面向小红书、公众号图文等以图为主的形式，封面文案、内页结构与正文配套产出，封面按照平台比例出图，不必再开设计软件。
+
+共同点是：**产出物直接是能发布的状态，不是一个还需要二次加工的半成品。**
+
+### （二）一键分发：14 家平台
+
+内容生成后，选择目标账号即可分发。平台格式自动适配，同一份内容不需要为每个平台手工改尺寸、改字数、改话题格式。
+
+表 2　覆盖平台清单
+
+| 区域 | 覆盖平台 |
+|---|---|
+| 国内（6 家） | 抖音、快手、小红书、哔哩哔哩、微信视频号、微信公众号 |
+| 海外（8 家） | TikTok、YouTube、Instagram、Facebook、Twitter（X）、Pinterest、Threads、LinkedIn |
+
+账号一次授权后可复用，支持多账号分组与矩阵批量发布：一次设置，同一批内容按计划落到多个账号。发布记录集中在一个工作台里，不用逐个平台后台翻。
+
+说明：国内站与海外站账号分别授权，可用平台以发布工作台实际显示为准。
+
+### （三）对话即变现：说一句「帮我去赚钱」
+
+这是 AiToEarn 与内容工具最本质的区别——它不止帮你生产，还帮你把内容换成收益。
+
+在对话框里说明意图后，系统会前往平台的任务大厅匹配可接任务，包括评论类、点赞互动类、推广类，以及海外短剧推广等类型；确认后按任务要求执行、提交成果、等待验收，收益归集到账户，可在平台内提现。
+
+整个过程的动作是连贯的：判断接哪个任务、按要求完成、提交、跟踪结算状态，不需要你在多个页面之间切换。
+
+对另一侧的用户，平台提供反向通路：广告主可以自主发布悬赏任务，设定类型、要求与预算，创作者按需接单执行，效果数据可查。**同一个平台，既是接单的地方，也是发单的地方。**
+
+---
+
+## work Buddy使用步骤
+
+1. work Buddy左侧选择【专家·技能·连接器】
+2. 右上角搜索框输入【aitoearn】无需区分大小写
+3. 搜索出来之后点击【召唤】
+![wb-step03](/assets/use/plugin-guide/wb-step03.png)
+
+4. 选择【中国站】
+![wb-step04](/assets/use/plugin-guide/wb-step04.png)
+
+5. 点击蓝色的【去aitoearn.cn获取】
+![wb-step05](/assets/use/plugin-guide/wb-step05.png)
+
+6. 登录之后点击左下角【钥匙】图标
+![wb-step06](/assets/use/plugin-guide/wb-step06.png)
+
+7. 点击创建【API Key】
+![wb-step07](/assets/use/plugin-guide/wb-step07.png)
+
+8. 输入名称之后，点击【创建】
+![wb-step08](/assets/use/plugin-guide/wb-step08.png)
+
+9. 创建成功之后，点击【复制】
+![wb-step09](/assets/use/plugin-guide/wb-step09.png)
+
+10. 回到work Buddy粘贴进去，并点击【保存】
+![wb-step10](/assets/use/plugin-guide/wb-step10.png)
+
+11. 弹出的网页中，点击【允许】
+![wb-step11](/assets/use/plugin-guide/wb-step11.png)
+
+12. 看到提示【授权完成】，即可开始使用啦！
+![wb-step12](/assets/use/plugin-guide/wb-step12.png)
+
+13. 回到work Buddy，对话框左下角显示出来之后，赶紧体验吧！
+![wb-step13](/assets/use/plugin-guide/wb-step13.png)
+
+## 其他Agent平台使用方法
+
+除了 WorkBuddy，目前还支持 DeepSeek Harness、Codex、Trae、豆包、千问、千问办公、Kimi Work 这 7 个客户端。WorkBuddy 的装法前面已经讲过，这里说剩下几个。接法一共两种：DeepSeek Harness 要先装一个插件市场；其他客户端不用折腾，把安装指令发给 Agent，它自己就装好了。
+
+### 先想好装国内版还是国际版
+
+两个版本的内容生成能力是同一套，差别只在能发布的平台：
+
+- 国内版（aitoearn.cn）：抖音、小红书、快手、视频号、哔哩哔哩、微信公众号，一共 6 个平台
+- 国际版（aitoearn.ai）：YouTube、TikTok、Instagram、Facebook、X、Pinterest、Threads、LinkedIn，一共 8 个平台
+
+做国内账号就选国内版，做海外账号就选国际版。安装的时候只需要改一个参数，下面会说到。
+
+### Codex、Trae、豆包、千问、千问办公、Kimi Work：发一段指令就行
+
+下面六个客户端都不用自己拼参数，找到你用的那个，把对应版本的指令整段复制发过去就行，Agent 会照着一步步装好。
+
+#### 国内版（aitoearn.cn）：运营抖音、小红书等国内平台选这个
+
+**Codex**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我在 Codex 安装 AiToEarn（中国版 aitoearn.cn）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client codex --edition cn
+用返回的 marketplace_root 注册 Codex 本地市场。
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**Trae**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（中国版 aitoearn.cn）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client trae --edition cn
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**豆包**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（中国版 aitoearn.cn）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client doubao --edition cn
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**千问**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（中国版 aitoearn.cn）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client qwen --edition cn
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**千问办公**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（中国版 aitoearn.cn）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client qwenwork --edition cn
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**Kimi Work**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（中国版 aitoearn.cn）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client kimi --edition cn
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+#### 国际版（aitoearn.ai）：运营 YouTube、TikTok 等海外平台选这个
+
+**Codex**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我在 Codex 安装 AiToEarn（国际版 aitoearn.ai）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client codex --edition intl
+用返回的 marketplace_root 注册 Codex 本地市场。
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**Trae**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（国际版 aitoearn.ai）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client trae --edition intl
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**豆包**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（国际版 aitoearn.ai）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client doubao --edition intl
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**千问**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（国际版 aitoearn.ai）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client qwen --edition intl
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**千问办公**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（国际版 aitoearn.ai）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client qwenwork --edition intl
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+**Kimi Work**（整段复制，直接发给 Agent，不用改任何内容）
+
+```text
+帮我安装 AiToEarn（国际版 aitoearn.ai）。
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+把该页的 Python 代码块原样保存为 .py，用 Python 3 执行：
+--client kimi --edition intl
+按本地包说明安装并完成 OAuth，最后列出可用的发布渠道。
+```
+
+装完之后 Agent 会给你一个授权链接，点开登录 AitoEarn，点【允许】就接通了，不用自己去配 API Key。以后想换绑或者解绑，在 AitoEarn 的【授权管理】里随时可以撤。
+
+### 豆包：连接器要自己动手建一下
+
+豆包的技能 Agent 会自动装好，但 MCP 连接器不会自动建，需要你手动点几下，一共 5 步：
+
+1. 技能装好后，对话里会提示你新建 MCP 连接器，点左侧菜单栏的【插件·技能】
+
+   ![豆包对话提示需要手动新建 MCP 连接器，左侧箭头指向插件·技能菜单](/assets/use/plugin-guide/doubao-step1.jpg)
+
+2. 点右上角【+ 添加】，在下拉菜单里选【新建自定义连接器】
+
+   ![豆包插件页面右上角添加按钮，下拉菜单中选择新建自定义连接器](/assets/use/plugin-guide/doubao-step2.jpg)
+
+3. 名称填 aitoearn，传输类型选 HTTP；URL 国内版填 https://aitoearn.cn/api/ai/agent/mcp，国际版把域名里的 cn 换成 ai、后面的路径不变，填完点【保存】
+
+   ![新建自定义连接器弹窗，填写名称 aitoearn、传输类型 HTTP 和 MCP 地址后保存](/assets/use/plugin-guide/doubao-step3.jpg)
+
+4. 点连接器上的【连接 / 授权】，在弹出来的网页里点【允许】
+
+   ![AitoEarn 授权页面，点击粉紫色的允许按钮完成授权](/assets/use/plugin-guide/doubao-step4.jpg)
+
+5. 重启豆包，新开一个对话，在【技能】里能看到 Aitoearn，就可以正常用了
+
+   ![重启豆包后新对话的技能列表中出现 Aitoearn](/assets/use/plugin-guide/doubao-step5.jpg)
+
+### DeepSeek Harness：先装 dsh-market，再装插件
+
+DeepSeek Harness 没有自带插件市场，得先装一个 dsh-market，之后才能搜到 AitoEarn。
+
+1. 新开一个会话，发送【帮我安装一个 dsh-market】
+
+   ![DeepSeek Harness 新会话中发送帮我安装一个 dsh-market](/assets/use/plugin-guide/dsh-step1.jpg)
+
+2. 它问装哪个的时候，选第 1 个【第三方 dshmarket】，再点提交
+
+   ![安装候选弹窗中选择第一个第三方 dshmarket 并提交](/assets/use/plugin-guide/dsh-step2.jpg)
+
+3. 装好之后，左侧菜单栏会多出一个【插件市场】
+
+   ![安装完成后左侧菜单栏出现插件市场入口](/assets/use/plugin-guide/dsh-step3.jpg)
+
+4. 进【插件市场】搜索 aitoearn，找到 dsh-plugin-aitoearn，点【安装】
+
+   ![插件市场搜索 aitoearn，找到 dsh-plugin-aitoearn 并点击安装](/assets/use/plugin-guide/dsh-step4.jpg)
+
+5. 状态变成【已安装】，新开一个对话就可以用了
+
+   ![插件状态显示已安装](/assets/use/plugin-guide/dsh-step5.jpg)
+
+不管用哪个客户端，装完回到对话发一句【列出可用的发布渠道】，能正常列出平台，就说明接通了。

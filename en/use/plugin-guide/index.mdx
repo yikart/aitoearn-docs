@@ -1,0 +1,480 @@
+---
+title: Plugin usage guide
+description: Capability comparison between the AiToEarn Skill plugin and generic AI assistants, three core capabilities, and setup steps for WorkBuddy and other Agent platforms.
+---
+
+<Tip>
+AiToEarn is an AI content operations assistant. Describe what you want in the chat, and it breaks the task into steps, calls the right tools, produces the content, publishes it, and even helps you take paid tasks. Compared with traditional agents, it is more capable and more powerful!
+</Tip>
+
+## AiToEarn Skill plugin vs. generic AI assistants
+
+Generic AI assistants (represented by WorkBuddy) are good at understanding and generating, but they are not a content operations system. The table below compares their **native out-of-the-box capabilities**.
+
+Here is the most obvious capability once you install the AiToEarn plugin:
+
+| Capability | Generic AI assistants (WorkBuddy, Doubao) | AiToEarn |
+|---|---|---|
+| Short-video production | Requires detailed scripts, storyboards, and clips; the final video still needs external editing and export | One sentence, and the video's script, visuals, voiceover, editing, and export are all done in one place, with no complex workflow |
+| Articles and image-text posts | Can produce body text, but covers, layout, and platform formats need manual transfer | After you state your needs, the body, cover, layout, images, and format are all done, ready to publish directly |
+| Cross-platform distribution | No built-in publishing path; manual upload platform by platform | After account authorization, one-click distribution to 14 platforms with automatic format adaptation |
+| Accounts and matrix | Does not manage platform authorization; multiple accounts require manual switching | Centralized account authorization and group management, with matrix batch publishing |
+| Monetization | No task hall; cannot take tasks, submit, or settle | Automatically matches tasks and submits results after you start in chat |
+| Operation style | You need to describe every step | Just state the goal; the system breaks it down and executes |
+| Result feedback | You need to pull data from each platform's backend | Publishing records and task status are visible in the same workspace |
+
+---
+
+### Difference in short-video production (same prompt):
+
+<Accordion title="Full prompt">
+  **[Overall setup]**
+
+  16:9, 12 seconds, cinematic WWII war film, first-person perspective (POV), the camera is the eyes of a charging soldier; strong immersion, the audience charges into battle as the soldier. Cinematic realistic imagery, 35mm film combined with digital cinematography, high dynamic range, warm-gray smoke tones, WWII-era gear, rich layers of smoke and morning mist, clear and impactful action. No third-person narrator perspective throughout, no face-on camera address; close combat without graphic wounds.
+
+  **[Main prompt]**
+
+  First-person charging perspective, occasionally glimpsing at the lower edge of the frame your own gloved hand, rifle body, and helmet brim; the camera bobs slightly and breathes with each step, urgent but controlled. Boots step through shallow water, wet sand, and rubble, with sand grains and dust scattering in the foreground. The background is an encroaching battlefield: propeller aircraft sweep across a gray sky, distant artillery salvos flash on and off, tank columns advance behind the dunes, landing craft wait at the beachhead; these heavy assets always remain as distant background and environmental roar, never stealing focus from the first-person action. Along the way, sandbag cover, barbed wire, craters, and muddy ground recede in sequence, smoke hits the face; light is overcast diffuse light with warm artillery glow accents, shallow depth of field keeps foreground action sharp and the distant battlefield softly blurred.
+
+  0.0–2.5s: POV opening; below the view are your gloved hands gripping the rifle, the camera steps through shallow water and wet sand after landing, breathing noticeably; distant aircraft roar past, sea and beachhead artillery flashes continuously, the landing craft ramp still behind you, steps staggering yet determined as you charge toward the beachhead.
+
+  2.5–5.0s: Charging forward along the sandbag line, the camera quickly scans both sides: in the background large-caliber artillery fires salvo after salvo, muzzle flashes light up the smoke, tanks roll over the dunes; nearby bullets whiz past kicking up sand, comrades charging alongside sweep past as backs, footsteps never stop, dust hits the face.
+
+  5.0–8.5s: At a corner of cover an enemy soldier lunges close, POV direct close-quarters combat: raise a hand to block the opponent's weapon, body weight tilts with the grapple, arms and rifle press at the lower edge of the frame, both sides shove, hold position, and wrestle at close range, dust and sweat swaying nearby; action tight and fast-paced, mainly strength contest and blocking to break free, no severed limbs, blood spray, or wound close-ups.
+
+  8.5–12.0s: After breaking free, turn sharply and keep charging forward, the view crosses broken sandbags toward the depth of the position, aircraft groups press across the sky in the background, artillery connects into a stretch of warm light points in the distance; the camera keeps the charging shake, finally the gaze lands on the open trench and position ahead, the frame closes with a sense of motion, faint skylight seeping through the smoke.
+
+  **[Camera and performance details]**
+
+  - Subjective camera movement: step bounce, breathing rise and fall, and slight shake from sudden turns and stops; the frame tilts with the center of gravity during close grappling, not gimbal-smooth, but avoid violent out-of-control swinging.
+  - Elements entering the frame: gloves, rifle, helmet brim, cuffs, and mounted gear occasionally enter the lower edge of the view; close-up finger grip and action details are realistic.
+  - Environmental details: wet sand footprints, crater puddles, sandbag fibers, rusted barbed wire, armored oil stains, smoke particles, and floating dust; mud and seawater splashing on the lens edge form small droplets and mud spots.
+  - Light and color: overall gray-brown warm tone, artillery and muzzle flashes as warm accents, overcast sky; shadows retain detail without crushed blacks; close-up character and gear details are sharp.
+  - Rhythm: urgent landing at the start → pressing charge in the middle → close-quarters climax → break free and push on; emotions keep rising within 12 seconds.
+
+  **[Negative prompt]**
+
+  Third-person perspective, spectator camera, character facing the camera, talking to the camera, modern weapons, jet aircraft, missiles, rocket launchers, sci-fi gear, laser weapons, futuristic vehicles, cartoon animation, game low-poly, plastic-looking gear, gore, severed limbs, blood spray, wound close-ups, corpse close-ups, distorted faces, deformed characters, extra fingers, extra limbs, limb clipping, wrong gear models, modern uniforms, modern vehicles, streets with modern city buildings, text, watermarks, brand logos, garbled subtitles, overly smooth gimbal-like camera, violent out-of-control shaking, rapid wild camera whips, dizzying motion trails, distorted proportions, wrong gear structure, murky gray seawater, low definition, blur, noise grain, blown-out whites, crushed black shadows, crowded composition, subject cropped.
+</Accordion>
+
+Output
+
+<Columns cols={2}>
+<Column>
+
+**WorkBuddy direct output:**
+
+<video src="https://assets.aitoearn.cn/001/docs/show2.mp4" controls />
+
+</Column>
+<Column>
+
+**WorkBuddy + AiToEarn plugin output:**
+
+<video src="https://assets.aitoearn.cn/001/docs/show1.mp4" controls />
+
+</Column>
+</Columns>
+
+### Difference in image production (same prompt):
+
+Create a luxury, high-end NFC tap-card poster, 9:16, maximum premium feel.
+
+Text inside the ring: Unlock your phone, just tap
+
+Tagline: No shooting, no editing — check in and get discounts easily
+
+Platform logos: Douyin, Kuaishou, Xiaohongshu, Dianping, Meituan, WeChat, Amap, Wi-Fi
+
+Output
+
+<Columns cols={2}>
+<Column>
+
+**WorkBuddy direct output:**
+
+![poster-workbuddy](/assets/use/plugin-guide/poster-workbuddy.png)
+
+</Column>
+<Column>
+
+**WorkBuddy + AiToEarn plugin output:**
+
+![poster-aitoearn](/assets/use/plugin-guide/poster-aitoearn.png)
+
+</Column>
+</Columns>
+
+### Difference in publishing after content is produced (same prompt):
+
+<Columns cols={2}>
+<Column>
+
+**WorkBuddy:**
+
+![publish-workbuddy](/assets/use/plugin-guide/publish-workbuddy.jpg)
+
+</Column>
+<Column>
+
+**WorkBuddy + AiToEarn plugin:**
+
+![publish-aitoearn](/assets/use/plugin-guide/publish-aitoearn.png)
+
+</Column>
+</Columns>
+
+Output
+
+<Columns cols={2}>
+<Column>
+
+WorkBuddy direct output: <span style={{ backgroundColor: 'rgb(251,191,188)', color: '#000' }}>cannot publish content</span>
+
+</Column>
+<Column>
+
+WorkBuddy + AiToEarn plugin output: <span style={{ backgroundColor: 'rgba(183,237,177,0.8)', color: '#000' }}>auto-published with title and topics</span>
+
+![publish-kuaishou](/assets/use/plugin-guide/publish-kuaishou.png)
+
+</Column>
+</Columns>
+
+With a generic AI assistant, you often end up with a file, and the rest is still up to you. AiToEarn puts generation, editing, processing, publishing, and task taking in the same conversation.
+
+In one sentence: **a generic assistant delivers "a piece of content", while AiToEarn delivers "content that has already been published and may generate revenue".**
+
+---
+
+## What else can AiToEarn do?
+
+These 100+ capabilities are organized into nine categories. The table below gives the full picture so you have a map when looking for a tool:
+
+| Category | Count | What it mainly does |
+|---|---|---|
+| **Publishing** | 14 | One-click distribution to 14 platforms, 6 domestic and 8 international; video, cover, title, and topics automatically adapted to each site's specs |
+| **General** | 16 | Text-to-video, image-to-video, video rewrite and extension, first/last frame control, omni-modal reference, web-search generation, text-to-image, reference-image generation, synced voiceover, AI narration, sound effects and ambience, voice and speed adjustment, 20+ models to switch freely, budget-based model selection, automatic paid task completion |
+| **Editing capability** | 12 | Editing project management, timeline preview, 7 types of element editing, element splitting, track management, transitions, LUT color grading, effects and filters, text layout, speed change and trimming, ripple editing, trial-run validation |
+| **Video tools** | 17 | Three levels of quality enhancement, ultra-HD, subtitle removal, video transcoding and remuxing, scene segmentation, smart semantic slicing, speech-to-subtitle ASR, hard-subtitle OCR, video matting, frame extraction, invisible watermark, quality detection, face blurring, face fusion |
+| **Image tools** | 13 | Quality enhancement and assessment, face blurring, erase and restore, background removal, text recognition, smart cropping, smart outpainting, smart compression, image translation, e-commerce sticker removal, e-commerce creative generation, basic editing |
+| **Editing tools** | 17 | Smart editing, audio/video stitching, trimming and speed change, audio extraction and mixing, volume fade in/out, audio-video compositing, image-to-video, frame transformation, adding subtitles and images, filters and lenses, frame capture to GIF, Gaussian blur, text-to-scrolling video |
+| **Audio tools** | 3 | Narration, sound effects and ambience, voice and speed adjustment |
+| **Understanding and generation** | 10 | Video understanding and smart strategy, highlight smart editing (short drama, mini-games, film/TV clip splitting), highlight extraction, storyline analysis, script reconstruction, commentary video generation (including short-drama industry models) |
+| **Pre/post-generation processing** | 3 | AIGC video quality assessment, deep motion capture, local voice editing |
+
+You don't need to memorize the names. Just say what you want to do in the chat, and the Agent maps it to the right tool. Some capabilities are being rolled out gradually. Below are a few highlights showing how these capabilities work in practice.
+
+### Content generation: video, images, and voiceover from one sentence
+
+This is the most commonly used category. The 16 general capabilities basically cover the whole journey from an idea to a near-final draft:
+
+- Video: text-to-video, image-to-video, video rewrite and editing, extension, first/last frame control; you can also feed images, videos, and audio as omni-modal references, and search the web in real time while generating
+- Images: posters, covers, and product images from one sentence; reference-image generation supports up to 14 reference images to lock the style
+- Voice: visuals and voiceover generated in one pass, or standalone AI narration and sound effects/ambience, with voice, speed, and tone all adjustable
+- Models: switch freely among 20+ models including the full Seedance series, and choose cost-effective models based on your credit budget
+
+### Professional editing: no need to open an editing app
+
+Editing capabilities and editing tools add up to 29 items, covering both rough and fine work in the chat. At the project level there are editing project management, timeline preview, track management, precise element splitting, ripple editing, and trial-run validation; at the effect level there are transitions, LUT color grading, effects and filters, text layout, and speed change and trimming. Commonly used smart editing, audio/video stitching, trimming and speed change, audio extraction and mixing, adding subtitles and images, image-to-video, frame capture to GIF, and text-to-scrolling video are all included.
+
+### Video and image toolbox: no need to ask anyone for post-production
+
+There are 17 video tools, including three levels of quality enhancement, ultra-HD, subtitle removal, video transcoding and remuxing, scene segmentation, smart semantic slicing, speech-to-subtitle ASR, on-screen hard-subtitle OCR, video matting, frame extraction, invisible watermark, quality detection, plus face blurring and face fusion.
+
+There are 13 image tools, especially handy for e-commerce and creator work: smart outpainting, background removal to transparent PNG, erasing text and icons from images, image translation, smart cropping, smart compression, as well as e-commerce sticker removal and e-commerce creative generation (using product images to intelligently generate marketing backgrounds and scene images).
+
+### Understanding and generation: the Agent can understand long videos
+
+The 10 understanding capabilities are responsible for "watching footage": video understanding, highlight extraction, highlight smart editing (supporting short dramas, mini-games, and film/TV clip splitting), storyline analysis, script reconstruction, commentary video generation, and commentary models for the short-drama industry. The other 3 pre/post-generation processing capabilities are AIGC video quality assessment, deep motion capture, and local voice editing — change one sentence to locally replace the voiceover while keeping the timbre and emotion unchanged.
+
+### One-click publishing: 14 platforms, publish with one sentence
+
+Video, cover, title, and topics are prepared in one go and automatically adapted to each platform's specs, supporting both landscape and portrait. 6 domestic platforms (Douyin, Xiaohongshu, Kuaishou, WeChat Channels, Bilibili, WeChat Official Accounts) and 8 international platforms (YouTube, Pinterest, X, TikTok, Facebook, Instagram, Threads, LinkedIn) — one click, fully automatic distribution.
+
+### Monetization in chat: say one sentence and complete paid tasks
+
+The first item in the general capabilities is "automatic task completion". When you want to earn revenue, state your intent in the chat; it goes to the task hall to match tasks such as comment interaction, promotion, and overseas short-drama promotion. After confirmation, complete them as required, submit, and wait for acceptance; revenue is collected into your account and can be withdrawn within the platform. Brands can also post bounty tasks — the same platform lets you both take and post tasks.
+
+You don't need to memorize these 100+ capabilities or learn parameters. Just state your needs the way you normally talk, and the Agent finds the corresponding tools.
+
+### Who is it for
+
+- Individual creators running several accounts who want to hand off repetitive work and focus on content
+- Operations teams managing multi-account matrices who need batch production, unified distribution, and performance tracking
+- Brands and advertisers looking for creators for promotions, and offline stores that need online traffic
+
+Domestic users can use aitoearn.cn, and those running overseas platforms can use aitoearn.ai — choose based on the platforms you operate. The project is open source, so technical teams can also self-host it.
+
+## Three core capabilities
+
+### (1) One-click creation: short videos, articles, image-text posts
+
+The three content formats share the same entry point, so you don't need to move assets between tools.
+
+**Short video** — give a topic or a one-sentence request, and the system generates the script, visuals, and voiceover, then outputs the final video after editing. If you're not satisfied, make requests in everyday language, such as "make the first three seconds more engaging" or "slow down the pace here", and the system revises the original draft instead of starting over.
+
+**Article** — for long-form scenarios such as WeChat Official Accounts; the body, title, summary, and cover image are formed in one pass, and the layout follows the publishing platform's structure.
+
+**Image-text** — for image-centric formats such as Xiaohongshu and WeChat Official Account image-text posts; cover copy, inner-page structure, and body text are produced together, and the cover is generated at the platform's aspect ratio, with no design software needed.
+
+The common point: **the output is directly ready to publish, not a semi-finished product that needs secondary processing.**
+
+### (2) One-click distribution: 14 platforms
+
+After content is generated, select the target account to distribute. Platform formats are adapted automatically, so the same content doesn't need manual changes to size, word count, or topic format for each platform.
+
+Table 2　Platform coverage
+
+| Region | Platforms |
+|---|---|
+| Domestic (6) | Douyin, Kuaishou, Xiaohongshu, Bilibili, WeChat Channels, WeChat Official Accounts |
+| Overseas (8) | TikTok, YouTube, Instagram, Facebook, Twitter (X), Pinterest, Threads, LinkedIn |
+
+Accounts can be reused after one-time authorization, with multi-account grouping and matrix batch publishing: set it up once and the same batch of content lands on multiple accounts as planned. Publishing records are gathered in one workspace, so you don't need to dig through each platform's backend.
+
+Note: Domestic and overseas accounts are authorized separately. The platforms actually available in the publishing workspace prevail.
+
+### (3) Monetization in chat: say "help me make money"
+
+This is the most fundamental difference between AiToEarn and content tools — it not only helps you produce, but also turns your content into revenue.
+
+After you state your intent in the chat, the system goes to the platform's task hall to match available tasks, including comment tasks, like-interaction tasks, promotion tasks, and overseas short-drama promotion; after confirmation, execute as required, submit the result, and wait for acceptance. Revenue is collected into your account and can be withdrawn within the platform.
+
+The whole process is continuous: decide which task to take, complete it as required, submit, and track settlement status — no switching between multiple pages.
+
+For users on the other side, the platform provides the reverse path: advertisers can post bounty tasks on their own, setting the type, requirements, and budget, and creators take and execute tasks as needed, with performance data available. **On the same platform, you can both take and post tasks.**
+
+---
+
+## WorkBuddy setup steps
+
+1. On the left side of WorkBuddy, select [Experts · Skills · Connectors]
+2. Enter [aitoearn] in the search box at the top right — case-insensitive
+3. When the result appears, click [Summon]
+![wb-step03](/assets/use/plugin-guide/wb-step03.png)
+
+4. Select [China site]
+![wb-step04](/assets/use/plugin-guide/wb-step04.png)
+
+5. Click the blue [Get it at aitoearn.cn]
+![wb-step05](/assets/use/plugin-guide/wb-step05.png)
+
+6. After logging in, click the [key] icon at the bottom left
+![wb-step06](/assets/use/plugin-guide/wb-step06.png)
+
+7. Click [Create API Key]
+![wb-step07](/assets/use/plugin-guide/wb-step07.png)
+
+8. Enter a name, then click [Create]
+![wb-step08](/assets/use/plugin-guide/wb-step08.png)
+
+9. After it is created, click [Copy]
+![wb-step09](/assets/use/plugin-guide/wb-step09.png)
+
+10. Go back to WorkBuddy, paste it in, and click [Save]
+![wb-step10](/assets/use/plugin-guide/wb-step10.png)
+
+11. In the pop-up web page, click [Allow]
+![wb-step11](/assets/use/plugin-guide/wb-step11.png)
+
+12. When you see [Authorization complete], you are ready to go!
+![wb-step12](/assets/use/plugin-guide/wb-step12.png)
+
+13. Back in WorkBuddy, once it shows up at the bottom left of the chat box, give it a try!
+![wb-step13](/assets/use/plugin-guide/wb-step13.png)
+
+## How to use on other Agent platforms
+
+Besides WorkBuddy, 7 clients are currently supported: DeepSeek Harness, Codex, Trae, Doubao, Qwen, Qwen Work, and Kimi Work. WorkBuddy's setup was covered above; the rest are covered here. There are two ways to connect: DeepSeek Harness needs a plugin marketplace installed first; for the other clients, just send the install instruction to the Agent and it installs everything itself.
+
+### Decide between the China edition and the international edition first
+
+Both editions share the same content-generation capabilities; they differ only in the platforms you can publish to:
+
+- China edition (aitoearn.cn): Douyin, Xiaohongshu, Kuaishou, WeChat Channels, Bilibili, WeChat Official Accounts — 6 platforms
+- International edition (aitoearn.ai): YouTube, TikTok, Instagram, Facebook, X, Pinterest, Threads, LinkedIn — 8 platforms
+
+Choose the China edition for domestic accounts and the international edition for overseas accounts. Installation only requires changing one parameter, as described below.
+
+### Codex, Trae, Doubao, Qwen, Qwen Work, Kimi Work: just send an instruction
+
+None of the six clients below require assembling parameters yourself. Find the one you use and copy the instruction for the corresponding edition; the Agent will install it step by step.
+
+#### China edition (aitoearn.cn): choose this for Douyin, Xiaohongshu and other domestic platforms
+
+**Codex** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (China edition, aitoearn.cn) for me in Codex.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client codex --edition cn
+Register the returned marketplace_root as a local Codex marketplace.
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Trae** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (China edition, aitoearn.cn) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client trae --edition cn
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Doubao** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (China edition, aitoearn.cn) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client doubao --edition cn
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Qwen** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (China edition, aitoearn.cn) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client qwen --edition cn
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Qwen Work** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (China edition, aitoearn.cn) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client qwenwork --edition cn
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Kimi Work** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (China edition, aitoearn.cn) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client kimi --edition cn
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+#### International edition (aitoearn.ai): choose this for YouTube, TikTok and other overseas platforms
+
+**Codex** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (international edition, aitoearn.ai) for me in Codex.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client codex --edition intl
+Register the returned marketplace_root as a local Codex marketplace.
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Trae** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (international edition, aitoearn.ai) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client trae --edition intl
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Doubao** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (international edition, aitoearn.ai) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client doubao --edition intl
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Qwen** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (international edition, aitoearn.ai) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client qwen --edition intl
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Qwen Work** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (international edition, aitoearn.ai) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client qwenwork --edition intl
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+**Kimi Work** (copy the whole block and send it to the Agent; no changes needed)
+
+```text
+Install AiToEarn (international edition, aitoearn.ai) for me.
+https://docs.aitoearn.ai/zh/use/installer-pack/source-selector.md
+Save the Python code block on that page as-is to a .py file and run it with Python 3:
+--client kimi --edition intl
+Install according to the local package instructions, complete OAuth, and finally list the available publishing channels.
+```
+
+Once installed, the Agent gives you an authorization link. Open it, log in to AiToEarn, and click [Allow] to connect — no need to configure an API Key yourself. You can rebind or revoke it anytime under [Authorization management] in AiToEarn.
+
+### Doubao: you need to create the connector manually
+
+Doubao's skill is installed automatically by the Agent, but the MCP connector is not created automatically. You need to click through 5 steps:
+
+1. After the skill is installed, the chat prompts you to create a new MCP connector; click [Plugins · Skills] in the left sidebar
+
+   ![Doubao chat prompt to manually create an MCP connector, with the left arrow pointing to the Plugins · Skills menu](/assets/use/plugin-guide/doubao-step1.jpg)
+
+2. Click [+ Add] at the top right, then choose [New custom connector] from the dropdown menu
+
+   ![Add button at the top right of the Doubao plugins page; choose New custom connector from the dropdown](/assets/use/plugin-guide/doubao-step2.jpg)
+
+3. Set the name to aitoearn and the transport type to HTTP; for the China edition, use https://aitoearn.cn/api/ai/agent/mcp — for the international edition, replace cn in the domain with ai and keep the rest of the path unchanged; click [Save] when done
+
+   ![New custom connector dialog with the name aitoearn, transport type HTTP, and the MCP address filled in, ready to save](/assets/use/plugin-guide/doubao-step3.jpg)
+
+4. Click [Connect / Authorize] on the connector, then click [Allow] in the web page that opens
+
+   ![AiToEarn authorization page; click the pink-purple Allow button to complete authorization](/assets/use/plugin-guide/doubao-step4.jpg)
+
+5. Restart Doubao, start a new chat, and AitoEarn appears under [Skills] — it is ready to use
+
+   ![AitoEarn appears in the skills list of a new chat after restarting Doubao](/assets/use/plugin-guide/doubao-step5.jpg)
+
+### DeepSeek Harness: install dsh-market first, then the plugin
+
+DeepSeek Harness does not ship with a plugin marketplace; install dsh-market first, and only then can you find AiToEarn.
+
+1. Start a new session and send [help me install dsh-market]
+
+   ![Sending "help me install dsh-market" in a new DeepSeek Harness session](/assets/use/plugin-guide/dsh-step1.jpg)
+
+2. When it asks which one to install, choose the first one, [third-party dshmarket], then click submit
+
+   ![Choosing the first third-party dshmarket in the installation candidate dialog and submitting](/assets/use/plugin-guide/dsh-step2.jpg)
+
+3. After installation, a [Plugin marketplace] entry appears in the left sidebar
+
+   ![The plugin marketplace entry appears in the left sidebar after installation](/assets/use/plugin-guide/dsh-step3.jpg)
+
+4. Go to [Plugin marketplace], search for aitoearn, find dsh-plugin-aitoearn, and click [Install]
+
+   ![Searching aitoearn in the plugin marketplace and clicking Install on dsh-plugin-aitoearn](/assets/use/plugin-guide/dsh-step4.jpg)
+
+5. When the status becomes [Installed], start a new chat and it is ready to use
+
+   ![Plugin status showing Installed](/assets/use/plugin-guide/dsh-step5.jpg)
+
+Regardless of which client you use, after installation go back to the chat and send [list the available publishing channels]. If it lists the platforms correctly, the connection is working.
