@@ -34,6 +34,14 @@
       "destination": "/zh/use/api-key"
     },
     {
+      "source": "/zh/use/introduction",
+      "destination": "/zh/use"
+    },
+    {
+      "source": "/zh/use/introduction/",
+      "destination": "/zh/use"
+    },
+    {
       "source": "/zh/use/real-person-assets",
       "destination": "/zh/use/video-generation/real-person-assets"
     },
@@ -485,7 +493,7 @@
               {
                 "group": "入门",
                 "pages": [
-                  "zh/use/introduction",
+                  "zh/use/index",
                   "zh/use/api-key/index"
                 ]
               },
@@ -883,7 +891,8 @@
                 "group": "Install plugin",
                 "pages": [
                   "en/use/installer-pack/index",
-                  "en/use/plugin-guide/index"
+                  "en/use/plugin-guide/index",
+                  "en/use/installer-pack/source-selector"
                 ]
               },
               {
